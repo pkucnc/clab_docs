@@ -14,7 +14,7 @@ ICS 课程使用 CLab 作为实验环境。理论上所有 Lab 都需要在使�
 
 - 类型：P4（4C4G），配置 40G 以上 SSD 储存
 - 启动源 ：镜像，选择 Ubuntu 分类中的“Ubuntu for ICS 2025”
-- 网络：共享网络中，勾选 pku-new 
+- 网络：共享网络中，勾选 pku-new
 
 # 安全须知
 
