@@ -6,6 +6,7 @@ const zhSidebar = [
     items: [
       { text: '快速上手', link: '/getting-started/introduction' },
       { text: '镜像说明', link: '/getting-started/images' },
+      { text: 'CLab Guest Tools', link: '/getting-started/guest-tools' },
       { text: '镜像站与时间同步', link: '/getting-started/lcpu-mirror' }
     ]
   },
@@ -68,6 +69,7 @@ const enSidebar = [
     items: [
       { text: 'Quick Start', link: '/en/getting-started/introduction' },
       { text: 'Images', link: '/en/getting-started/images' },
+      { text: 'CLab Guest Tools', link: '/en/getting-started/guest-tools' },
       { text: 'Mirrors and NTP', link: '/en/getting-started/lcpu-mirror' }
     ]
   },
@@ -114,7 +116,7 @@ export default defineConfig({
       title: 'PKU CLab 文档',
       description: '北京大学教学与科研云计算平台文档。',
       themeConfig: {
-        logoLink: '/getting-started/introduction',
+        logoLink: '/docs/getting-started/introduction',
         nav: [
           { text: 'PKU CLab', link: 'https://clab.pku.edu.cn', target: '_self' },
           {
@@ -171,7 +173,7 @@ export default defineConfig({
       title: 'PKU CLab Docs',
       description: 'Documentation for the PKU CLab cloud platform.',
       themeConfig: {
-        logoLink: '/en/getting-started/introduction',
+        logoLink: '/docs/en/getting-started/introduction',
         nav: [
           { text: 'PKU CLab', link: 'https://clab.pku.edu.cn', target: '_self' },
           {
