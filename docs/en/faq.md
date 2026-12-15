@@ -34,7 +34,7 @@ Volume snapshots are disabled platform-wide (quota 0). Use SSD volume backups in
 
 ## Import-Only SSH Keys
 
-To keep private keys off the server, the new console only imports public keys. Generate a keypair locally with `ssh-keygen -t ed25519` and upload the `.pub` public key.
+To keep private keys off the server, the new console only imports public keys. Generate a keypair locally with `ssh-keygen -t ecdsa -b 521` and upload the `.pub` public key.
 
 ## Quota Limits
 

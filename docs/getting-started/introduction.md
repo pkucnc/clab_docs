@@ -14,16 +14,16 @@ title: 快速上手
 
 连接云主机需要使用终端与 SSH 客户端。Windows 用户可以使用系统自带的 [Windows Terminal](https://aka.ms/terminal)，macOS 和 Linux 用户可以直接使用系统终端。
 
-新版控制台只支持导入本地公钥。如果您的电脑还没有 SSH 密钥对，请在终端执行以下命令生成 `ed25519` 密钥：
+新版控制台只支持导入本地公钥。如果您的电脑还没有 SSH 密钥对，请在终端执行以下命令生成 ECDSA P-521 密钥：
 
 ```bash
-ssh-keygen -t ed25519
+ssh-keygen -t ecdsa -b 521
 ```
 
-如果 `~/.ssh/id_ed25519.pub` 或 `~/.ssh/id_rsa.pub` 已经存在，请直接复用现有公钥，不要覆盖原有文件。执行以下命令查看并复制整行公钥内容：
+如果 `~/.ssh/id_ecdsa.pub`、`~/.ssh/id_ed25519.pub` 或 `~/.ssh/id_rsa.pub` 已经存在，请直接复用现有公钥，不要覆盖原有文件。执行以下命令查看并复制整行公钥内容：
 
 ```bash
-cat ~/.ssh/id_ed25519.pub
+cat ~/.ssh/id_ecdsa.pub
 ```
 
 ## 登录控制台
@@ -94,37 +94,21 @@ ssh <用户名>@<IP地址>
 
 当云主机需要访问校外网络时，请在云主机内登录校园网网关。
 
-### 使用 `clabcli`
+### 使用预装的 `clabcli`
 
-安装 `clab-guest-tools` 后即可通过命令行连接网关。
-
-Debian 和 Ubuntu：
+新版 CLab 官方镜像已默认预装 `clabcli`。在终端直接运行以下命令即可连接、检查或断开网关，输入密码时终端不会显示字符：
 
 ```bash
-codename=$(. /etc/os-release && echo "${VERSION_CODENAME}")
-sudo mkdir -p /etc/apt/keyrings
-curl -fsSL https://git.pku.edu.cn/api/packages/lcpu/debian/repository.key -o /etc/apt/keyrings/lcpu.asc
-echo "deb [signed-by=/etc/apt/keyrings/lcpu.asc] https://git.pku.edu.cn/api/packages/lcpu/debian ${codename} main" | sudo tee /etc/apt/sources.list.d/lcpu.list
-sudo apt update && sudo apt install -y clab-guest-tools
+clabcli connect      # 连接校园网网关
+clabcli status       # 检查校内与外网连通性
+clabcli disconnect   # 断开网关连接
 ```
 
-Rocky Linux：
+### 未安装 `clabcli` 时的替代方案
 
-```bash
-sudo curl -fsSL -o /etc/yum.repos.d/lcpu.repo "https://git.pku.edu.cn/api/packages/lcpu/rpm/el$(rpm -E %{rhel}).repo"
-sudo dnf install -y clab-guest-tools
-```
+如果您使用的是旧实例或自定义镜像且尚未安装 `clabcli`，推荐参考 [CLab Guest Tools](/getting-started/guest-tools) 安装该工具以使用网关登录、远程桌面与平台公告功能。
 
-连接与断开命令如下，输入密码时终端不会显示字符：
-
-```bash
-clabcli connect
-clabcli disconnect
-```
-
-### 使用 Python 脚本
-
-将以下脚本保存为 `login.py` 并运行 `python3 login.py`，脚本仅依赖 Python 标准库：
+也可以临时将以下脚本保存为 `login.py` 并运行 `python3 login.py`，脚本仅依赖 Python 标准库：
 
 ```python
 #!/usr/bin/env python3

@@ -14,16 +14,16 @@ Official CLab images come pre-configured with `mirrors.pku.edu.cn`, so package i
 
 Use [Windows Terminal](https://aka.ms/terminal) on Windows, or the built-in Terminal on macOS and Linux.
 
-CLab Console only imports public keys so your private key stays on your device. If you do not already have an SSH keypair, generate an `ed25519` key locally:
+CLab Console only imports public keys so your private key stays on your device. If you do not already have an SSH keypair, generate an ECDSA P-521 key locally:
 
 ```bash
-ssh-keygen -t ed25519
+ssh-keygen -t ecdsa -b 521
 ```
 
-If `~/.ssh/id_ed25519.pub` or `~/.ssh/id_rsa.pub` already exists, reuse it instead of overwriting it. Copy your public key line:
+If `~/.ssh/id_ecdsa.pub`, `~/.ssh/id_ed25519.pub`, or `~/.ssh/id_rsa.pub` already exists, reuse it instead of overwriting it. Copy your public key line:
 
 ```bash
-cat ~/.ssh/id_ed25519.pub
+cat ~/.ssh/id_ecdsa.pub
 ```
 
 ## Sign In
@@ -94,37 +94,21 @@ Type `yes` to confirm the host fingerprint on first login. To authorize addition
 
 Authenticate inside your VM whenever you need external internet access.
 
-### Using `clabcli`
+### Using Preinstalled `clabcli`
 
-Install `clab-guest-tools`:
-
-Debian and Ubuntu:
+Official CLab images come with `clabcli` preinstalled. Run the following commands directly in your VM (password input is hidden):
 
 ```bash
-codename=$(. /etc/os-release && echo "${VERSION_CODENAME}")
-sudo mkdir -p /etc/apt/keyrings
-curl -fsSL https://git.pku.edu.cn/api/packages/lcpu/debian/repository.key -o /etc/apt/keyrings/lcpu.asc
-echo "deb [signed-by=/etc/apt/keyrings/lcpu.asc] https://git.pku.edu.cn/api/packages/lcpu/debian ${codename} main" | sudo tee /etc/apt/sources.list.d/lcpu.list
-sudo apt update && sudo apt install -y clab-guest-tools
+clabcli connect      # Connect to PKU gateway
+clabcli status       # Check campus and internet connectivity
+clabcli disconnect   # Disconnect from gateway
 ```
 
-Rocky Linux:
+### If `clabcli` Is Not Installed
 
-```bash
-sudo curl -fsSL -o /etc/yum.repos.d/lcpu.repo "https://git.pku.edu.cn/api/packages/lcpu/rpm/el$(rpm -E %{rhel}).repo"
-sudo dnf install -y clab-guest-tools
-```
+On legacy or custom images without `clabcli`, we recommend installing `clab-guest-tools` by following the [CLab Guest Tools](/en/getting-started/guest-tools) guide for gateway login, remote desktop setup, and cluster notices.
 
-Connect or disconnect (password input is hidden):
-
-```bash
-clabcli connect
-clabcli disconnect
-```
-
-### Using a Python Script
-
-Save the script as `login.py` and run `python3 login.py` (standard library only):
+Alternatively, save the script below as `login.py` and run `python3 login.py` (standard library only):
 
 ```python
 #!/usr/bin/env python3

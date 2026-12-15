@@ -23,6 +23,7 @@ CLab 每周自动构建并更新官方云镜像，新创建的实例可以直接
 - **校内软件源**：Debian、Ubuntu、Rocky Linux 与 Arch Linux 默认指向 `mirrors.pku.edu.cn`，未登录网关即可安装和更新系统软件。Fedora 因校内镜像站未提供托管，保留官方默认源。
 - **校内 NTP 与时区**：系统已启用 `chrony` 并同步校内 NTP 服务器（`162.105.129.88` 与 `162.105.129.122`），默认时区为 UTC+8（`Asia/Singapore`）。
 - **DNS 配置**：云主机自动通过网络获取校内 DNS，无需手动修改解析配置。
+- **预装工具包**：默认已安装 `clab-guest-tools`，可直接使用 `clabcli` 连接校园网网关与接收平台公告，详见 [CLab Guest Tools](/getting-started/guest-tools)。
 - **常用系统设置**：已安装常规云环境代理并启用 `/tmp` 内存挂载；Rocky Linux 与 Fedora 默认关闭 SELinux，减少实验与容器环境的权限冲突；每周构建均会包含最新系统更新，每台新实例首次启动时都会独立生成全新的主机身份与 SSH 主机密钥。
 
 ## 上传自定义镜像

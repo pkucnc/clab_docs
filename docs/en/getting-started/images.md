@@ -23,6 +23,7 @@ Instances created from these official images include the following settings out 
 - **PKU package mirrors**: Debian, Ubuntu, Rocky Linux, and Arch Linux point to `mirrors.pku.edu.cn` so system packages install and update without gateway login. Fedora keeps upstream mirrors because it is not hosted on `mirrors.pku.edu.cn`.
 - **Campus NTP and timezone**: `chrony` is enabled against PKU NTP servers (`162.105.129.88` and `162.105.129.122`) with timezone set to UTC+8 (`Asia/Singapore`).
 - **DNS**: Campus DNS is assigned automatically over DHCP.
+- **Preinstalled guest tools**: `clab-guest-tools` is preinstalled so `clabcli` and cluster login notices work out of the box; see [CLab Guest Tools](/en/getting-started/guest-tools).
 - **System defaults**: Guest agent is installed and `/tmp` is mounted in memory; SELinux is disabled on Rocky Linux and Fedora to avoid container and lab permission issues; images are rebuilt weekly with fresh updates and generate unique host identities and SSH host keys on first boot.
 
 ## Upload a Custom Image

@@ -10,6 +10,7 @@ PKU CLab is a campus cloud platform maintained by the Peking University Linux Cl
 
 - [Quick Start](/en/getting-started/introduction): Generate an SSH key, create an instance, and connect via SSH.
 - [Images](/en/getting-started/images): Official image list, pre-configured defaults, and custom image uploads.
+- [CLab Guest Tools](/en/getting-started/guest-tools): Use preinstalled `clabcli` for PKU gateway login, remote desktop, and cluster notices.
 - [Mirrors and NTP](/en/getting-started/lcpu-mirror): Manual PKU mirror and campus NTP setup for legacy or custom images.
 - [Instances and Flavors](/en/compute/instance-operations): Power controls, web console, unshelving, SSH keys, and flavor specs.
 - [Campus Network and VPC](/en/networking/private-network): Campus networks, private VPCs, and one-click VPC creation.
