@@ -33,12 +33,12 @@ title: 贡献者与致谢
 我们感谢以下组织和个人对本项目的支持，同时本项目使用了大量开源项目，我们在此对这些项目的开发者表示感谢。
 
 - [OpenStack](https://www.openstack.org/)：项目基础设施基于 OpenStack 构建
-- [中国科学技术大学 Vlab 实验中心](https://vlab.ustc.edu.cn)： 在他们启发下，我们认为维护一个服务师生的云是可行的
-- [OpenStack Skyline](https://github.com/lcpu-club/skyline-console) 前端项目：控制台前端基于 Skyline 项目二次开发
-- [VitePress](https://vitepress.dev/): 文档站点基于 VitePress 构建
+- [中国科学技术大学 Vlab 实验中心](https://vlab.ustc.edu.cn)：在他们启发下，我们认为维护一个服务师生的云是可行的
+- [OpenStack Skyline](https://github.com/lcpu-club/skyline-console)：平台 API 网关与旧版控制台基于 Skyline 项目构建
+- [VitePress](https://vitepress.dev/)：文档站点基于 VitePress 构建
 
 以及所有为本项目提供帮助的老师和同学们。
 
 # 加入我们
 
-如果你对项目感兴趣，欢迎加入我们！同时，欢迎加入学生 Linux 俱乐部，共同碰撞思想的火花。请发邮件至 `linuxclub@pku.edu.cn`，我们会尽快回复。
+如果你对项目感兴趣，欢迎加入我们！同时，欢迎加入北京大学学生 Linux 俱乐部，共同碰撞思想的火花。请发邮件至 `linuxclub@pku.edu.cn`，我们会尽快回复。
