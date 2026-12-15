@@ -116,9 +116,8 @@ export default defineConfig({
       title: 'PKU CLab 文档',
       description: '北京大学教学与科研云计算平台文档。',
       themeConfig: {
-        logoLink: '/docs/getting-started/introduction',
+        logoLink: { link: '/', target: '_self' },
         nav: [
-          { text: 'PKU CLab', link: 'https://clab.pku.edu.cn', target: '_self' },
           {
             text: '文档',
             link: '/getting-started/introduction',
@@ -173,9 +172,8 @@ export default defineConfig({
       title: 'PKU CLab Docs',
       description: 'Documentation for the PKU CLab cloud platform.',
       themeConfig: {
-        logoLink: '/docs/en/getting-started/introduction',
+        logoLink: { link: '/', target: '_self' },
         nav: [
-          { text: 'PKU CLab', link: 'https://clab.pku.edu.cn', target: '_self' },
           {
             text: 'Docs',
             link: '/en/getting-started/introduction',
