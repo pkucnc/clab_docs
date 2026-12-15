@@ -5,18 +5,18 @@ const zhSidebar = [
     text: '开始使用',
     items: [
       { text: '快速上手', link: '/getting-started/introduction' },
-      { text: '官方镜像与自定义镜像', link: '/getting-started/images' },
-      { text: '校内镜像站与时间同步', link: '/getting-started/lcpu-mirror' }
+      { text: '镜像说明', link: '/getting-started/images' },
+      { text: '镜像站与时间同步', link: '/getting-started/lcpu-mirror' }
     ]
   },
   {
     text: '计算',
-    items: [{ text: '实例管理与规格说明', link: '/compute/instance-operations' }]
+    items: [{ text: '实例管理与规格', link: '/compute/instance-operations' }]
   },
   {
     text: '网络',
     items: [
-      { text: '校园网与自组网（VPC）', link: '/networking/private-network' },
+      { text: '校园网与 VPC', link: '/networking/private-network' },
       { text: '路由器与浮动 IP', link: '/networking/router-and-floating-ip' },
       { text: '安全组', link: '/networking/security-group' }
     ]
@@ -25,8 +25,8 @@ const zhSidebar = [
     text: '存储',
     items: [
       { text: '云硬盘与存储类型', link: '/storage/volume-type' },
-      { text: '云硬盘备份与恢复', link: '/storage/volume-snapshots-and-backups' },
-      { text: '进阶用法（启动盘与数据盘）', link: '/storage/advanced' }
+      { text: '备份与恢复', link: '/storage/volume-snapshots-and-backups' },
+      { text: '启动盘与数据盘', link: '/storage/advanced' }
     ]
   },
   {
@@ -40,17 +40,25 @@ const zhSidebar = [
 
 const legacySidebar = [
   {
-    text: '旧版控制台（Skyline 归档）',
+    text: '旧版控制台归档',
     items: [
       { text: '归档说明', link: '/legacy/' },
-      { text: '快速上手（旧版）', link: '/legacy/getting-started/introduction' },
-      { text: '更改实例配置（旧版）', link: '/legacy/compute/instance-operations' },
-      { text: '自组网与安全组（旧版）', link: '/legacy/networking/private-network' }
+      { text: '快速上手', link: '/legacy/getting-started/introduction' },
+      { text: '更改实例配置', link: '/legacy/compute/instance-operations' },
+      { text: '自组网与安全组', link: '/legacy/networking/private-network' }
     ]
   },
   {
-    text: '返回新版文档',
-    items: [{ text: '查看新版控制台文档 →', link: '/getting-started/introduction' }]
+    text: '课程专区归档',
+    items: [
+      { text: '计算机系统导论（ICS）', link: '/legacy/courses/ics' },
+      { text: 'CLab for EDA', link: '/legacy/courses/eda' },
+      { text: 'CLab for EDA 简明版', link: '/legacy/courses/eda-tldr' }
+    ]
+  },
+  {
+    text: '新版文档',
+    items: [{ text: '查看新版控制台文档', link: '/getting-started/introduction' }]
   }
 ]
 
@@ -59,35 +67,35 @@ const enSidebar = [
     text: 'Getting Started',
     items: [
       { text: 'Quick Start', link: '/en/getting-started/introduction' },
-      { text: 'Official & Custom Images', link: '/en/getting-started/images' },
-      { text: 'Campus Mirrors & NTP', link: '/en/getting-started/lcpu-mirror' }
+      { text: 'Images', link: '/en/getting-started/images' },
+      { text: 'Mirrors and NTP', link: '/en/getting-started/lcpu-mirror' }
     ]
   },
   {
     text: 'Compute',
-    items: [{ text: 'Instances & Flavors', link: '/en/compute/instance-operations' }]
+    items: [{ text: 'Instances and Flavors', link: '/en/compute/instance-operations' }]
   },
   {
     text: 'Networking',
     items: [
-      { text: 'Campus Network & VPC', link: '/en/networking/private-network' },
-      { text: 'Routers & Floating IPs', link: '/en/networking/router-and-floating-ip' },
+      { text: 'Campus Network and VPC', link: '/en/networking/private-network' },
+      { text: 'Routers and Floating IPs', link: '/en/networking/router-and-floating-ip' },
       { text: 'Security Groups', link: '/en/networking/security-group' }
     ]
   },
   {
     text: 'Storage',
     items: [
-      { text: 'Volumes & Storage Classes', link: '/en/storage/volume-type' },
-      { text: 'Volume Backups & Restore', link: '/en/storage/volume-snapshots-and-backups' },
-      { text: 'Advanced Storage', link: '/en/storage/advanced' }
+      { text: 'Volumes and Storage Classes', link: '/en/storage/volume-type' },
+      { text: 'Backups and Restore', link: '/en/storage/volume-snapshots-and-backups' },
+      { text: 'Boot and Data Disks', link: '/en/storage/advanced' }
     ]
   },
   {
     text: 'Reference',
     items: [
       { text: 'FAQ', link: '/en/faq' },
-      { text: 'Contributors & Acknowledgements', link: '/en/contributors' }
+      { text: 'Contributors', link: '/en/contributors' }
     ]
   }
 ]
@@ -104,7 +112,7 @@ export default defineConfig({
       label: '简体中文',
       lang: 'zh-CN',
       title: 'PKU CLab 文档',
-      description: '开箱即用的免费云计算服务，为教学与科研服务。',
+      description: '北京大学教学与科研云计算平台文档。',
       themeConfig: {
         logoLink: '/getting-started/introduction',
         nav: [
@@ -117,8 +125,8 @@ export default defineConfig({
           {
             text: '界面版本',
             items: [
-              { text: '新版控制台（当前）', link: '/getting-started/introduction' },
-              { text: '旧版控制台（归档）', link: '/legacy/' }
+              { text: '新版控制台', link: '/getting-started/introduction' },
+              { text: '旧版控制台归档', link: '/legacy/' }
             ]
           }
         ],
@@ -127,7 +135,7 @@ export default defineConfig({
           '/': zhSidebar
         },
         footer: {
-          message: '由北京大学学生 Linux 俱乐部开发并维护',
+          message: '由北京大学学生 Linux 俱乐部维护',
           copyright: '© 2024–2026 LCPU Club, licensed under CC BY-SA 4.0'
         },
         docFooter: {
@@ -161,7 +169,7 @@ export default defineConfig({
       label: 'English',
       lang: 'en-US',
       title: 'PKU CLab Docs',
-      description: 'Out-of-the-box free cloud computing platform for teaching and research at PKU.',
+      description: 'Documentation for the PKU CLab cloud platform.',
       themeConfig: {
         logoLink: '/en/getting-started/introduction',
         nav: [
@@ -174,8 +182,8 @@ export default defineConfig({
           {
             text: 'UI Version',
             items: [
-              { text: 'New Console (Current)', link: '/en/getting-started/introduction' },
-              { text: 'Legacy Skyline (Archive, ZH)', link: '/legacy/' }
+              { text: 'New Console', link: '/en/getting-started/introduction' },
+              { text: 'Legacy Console Archive (ZH)', link: '/legacy/' }
             ]
           }
         ],
@@ -183,7 +191,7 @@ export default defineConfig({
           '/en/': enSidebar
         },
         footer: {
-          message: 'Developed and maintained by Peking University Linux Club (LCPU)',
+          message: 'Maintained by Peking University Linux Club (LCPU)',
           copyright: '© 2024–2026 LCPU Club, licensed under CC BY-SA 4.0'
         },
         docFooter: {

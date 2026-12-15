@@ -1,17 +1,21 @@
 ---
-title: 旧版控制台（Skyline 归档）
+title: 旧版控制台归档
 ---
 
-# 旧版控制台文档归档
+# 旧版控制台归档
 
-本目录归档了旧版 OpenStack Skyline 控制台的操作指南与界面截图，供尚未切换到新版控制台的用户参考。旧版文档已不再维护。
+本目录保留旧版控制台的操作指南、界面截图与历史课程文档，供尚未切换至新版界面的用户参考。归档内容已停止更新。
 
-::: tip 推荐使用新版控制台
-您可以在 [CLab 控制台](https://clab.pku.edu.cn/base/overview) 顶栏点击 **切换新版界面**，并查阅 [新版控制台文档](/getting-started/introduction)。
-:::
+您可以在 [CLab 控制台](https://clab.pku.edu.cn/base/overview) 顶栏点击“切换新版界面”，并查看 [新版控制台文档](/getting-started/introduction)。
 
-## 归档页面
+## 通用指南
 
-- [快速上手（旧版）](/legacy/getting-started/introduction)
-- [更改实例配置（旧版）](/legacy/compute/instance-operations)
-- [自组网与安全组（旧版）](/legacy/networking/private-network)
+- [快速上手](/legacy/getting-started/introduction)
+- [更改实例配置](/legacy/compute/instance-operations)
+- [自组网与安全组](/legacy/networking/private-network)
+
+## 课程专区
+
+- [计算机系统导论（ICS）](/legacy/courses/ics)
+- [CLab for EDA](/legacy/courses/eda)
+- [CLab for EDA 简明版](/legacy/courses/eda-tldr)
