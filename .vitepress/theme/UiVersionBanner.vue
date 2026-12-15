@@ -9,8 +9,8 @@ const uiMode = ref<'next' | 'legacy' | 'unknown'>('unknown')
 
 onMounted(() => {
   const cookies = document.cookie.split(';').map((c) => c.trim())
-  const hasNext = cookies.some((c) => c === 'clab_ui=next')
-  uiMode.value = hasNext ? 'next' : 'legacy'
+  const isLegacy = cookies.some((c) => c === 'clab_ui=legacy')
+  uiMode.value = isLegacy ? 'legacy' : 'next'
 })
 
 const isLegacyPage = computed(() => route.path.includes('/legacy'))
