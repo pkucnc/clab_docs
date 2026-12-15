@@ -4,120 +4,101 @@ title: Quick Start
 
 # Quick Start
 
-Virtual machines (instances) are the core resource on PKU CLab. This guide walks you through launching, connecting to, and using your first cloud instance in the new **CLab Console**.
+This guide covers creating and connecting to your first virtual machine in the new CLab Console.
 
-::: tip Tip
-To reach the external internet (such as GitHub, PyPI, or VS Code Remote Server), [authenticate with the PKU ITS gateway](#authenticating-with-the-pku-gateway) inside your VM. If you use an official CLab image, PKU campus mirrors (`mirrors.pku.edu.cn`) are already pre-configured so **system package updates and installs work at full campus speed even before gateway login**.
+::: tip Network Access
+Official CLab images come pre-configured with `mirrors.pku.edu.cn`, so package installs and updates work before gateway login. For external internet access, [authenticate with the PKU gateway](#pku-gateway-authentication) inside your VM.
 :::
 
-## 1. Prepare Your Terminal & SSH Key
+## Prepare an SSH Key
 
-You need a terminal and an OpenSSH client on your computer:
+Use [Windows Terminal](https://aka.ms/terminal) on Windows, or the built-in Terminal on macOS and Linux.
 
-- **Windows**: [Windows Terminal](https://aka.ms/terminal) is recommended (built into Windows 11).
-- **macOS / Linux**: Use the built-in Terminal app.
-
-CLab Console uses **import-only SSH keys** so your private key never leaves your local machine. If you do not already have an SSH keypair, generate an `ed25519` keypair locally:
+CLab Console only imports public keys so your private key stays on your device. If you do not already have an SSH keypair, generate an `ed25519` key locally:
 
 ```bash
 ssh-keygen -t ed25519
 ```
 
-::: tip Note
-Your home directory is `C:\Users\<username>` on Windows and `~` (`/Users/<username>` or `/home/<username>`) on macOS/Linux. If `~/.ssh/id_ed25519.pub` or `~/.ssh/id_rsa.pub` already exists, reuse it instead of overwriting it.
-:::
-
-Print and copy your public key (the entire line starting with `ssh-ed25519` or `ssh-rsa`):
+If `~/.ssh/id_ed25519.pub` or `~/.ssh/id_rsa.pub` already exists, reuse it instead of overwriting it. Copy your public key line:
 
 ```bash
 cat ~/.ssh/id_ed25519.pub
 ```
 
-## 2. Sign In & Inspect Your Quota
+## Sign In
 
-Visit [https://clab.pku.edu.cn](https://clab.pku.edu.cn) and sign in with Peking University unified authentication (IAAA). First-time users must accept the user agreement and wait ~10 seconds for initial project provisioning.
+Open [https://clab.pku.edu.cn](https://clab.pku.edu.cn) and sign in with PKU unified authentication. First-time users must accept the user agreement and wait about 10 seconds for initial setup.
 
-On the **Overview** page, you can check your project's resource quotas (CPU, RAM, Disks, HDD, SSD, Total Storage) and running instances. Click **+ Create Instance** in the top-right corner to begin.
+On **Overview**, check your quota and click **+ Create Instance**.
 
 ![CLab Console Overview](../../assets/en/overview.png)
 
-## 3. Create an Instance in 3 Steps
+## Create an Instance
 
-### Step 1: Compute & Disk
+### Step 1: Compute and Disk
 
-Configure compute flavor, boot source, and storage in **1. Compute & Disk**:
+1. **Flavor**: Defaults to `p4` (4 vCPU, 4 GiB RAM) under **P-series**. Pick `p1` to `p3` if remaining quota is lower. The **Summary** panel on the right previews projected quota usage. See [Instances and Flavors](/en/compute/instance-operations#flavor-specifications) for all sizes.
+2. **Boot Source**: Defaults to `Debian 13 (Trixie)`. Pick another official distro tab (Debian, Rocky Linux, Ubuntu, Arch Linux, or Fedora), or switch to **Custom** or **Bootable Disk**. See [Images](/en/getting-started/images).
+3. **Storage**: System disk defaults to SSD. Keep **Delete with instance** checked unless you plan to keep the root disk after deleting the VM. Click **+ Add Data Disk** if you also want an HDD data volume.
 
-1. **Flavor**: Defaults to `p4` (4 vCPU / 4 GiB) under **P-series** (Playgrounds; choose `p1`–`p3` if you have less remaining quota). Switch between **P-series**, **L-series**, and **E-series** as needed — the sticky **Summary** panel on the right displays live projected quota usage. See [Instances & Flavors](/en/compute/instance-operations#flavor-specifications) for the full catalog.
-2. **Boot Source**: Defaults to the latest stable official **Debian 13 (Trixie)** image. Switch distro tabs across **Debian**, **Rocky Linux**, **Ubuntu**, **Arch Linux**, **Fedora**, **Custom**, or switch to **Bootable Disk** to boot an existing volume. Official images ship with PKU mirrors, campus NTP, and cloud tuning pre-configured — see [Official & Custom Images](/en/getting-started/images).
-3. **Storage**: System Disk defaults to `SSD` (keep **Delete with instance** checked unless you intend to reuse the root disk later). Click **+ Add Data Disk** if you also want an attached `HDD` data volume.
+Click **Next**.
 
-Click **Next** to continue.
-
-![Create Instance Step 1: Compute & Disk](../../assets/en/create-step1-compute.png)
+![Create Instance Step 1: Compute and Disk](../../assets/en/create-step1-compute.png)
 
 ### Step 2: Network
 
-Choose networking and firewall rules in **2. Network**:
+- **Campus Network**: Select `pku-new` or `pku`. The VM receives a campus IPv4 and IPv6 address reachable directly via SSH from campus. Most single-VM setups only need Campus Network.
+- **Project Networks**: Switch here to attach the VM to a private VPC. See [Campus Network and VPC](/en/networking/private-network).
+- **Security Groups**: `default` is selected automatically. See [Security Groups](/en/networking/security-group) for custom rules.
 
-- **Campus Network** (recommended for most users): Select either `pku-new` or `pku` (single-select). Your VM receives a campus IPv4/IPv6 address directly reachable via SSH from inside PKU.
-- **Project Networks**: Switch here if you want to attach the instance to a private VPC you created — see [Campus Network & VPC](/en/networking/private-network).
-- **Security Groups**: The `default` security group is selected automatically. See [Security Groups](/en/networking/security-group) to configure custom port rules.
-
-Click **Next** to continue.
+Click **Next**.
 
 ![Create Instance Step 2: Network](../../assets/en/create-step2-network.png)
 
 ### Step 3: Access
 
-Finalize instance naming and authentication in **3. Access**:
-
-1. **Instance Name**: A memorable DNS-safe name (e.g., `silver-gibbon-98`) is prefilled automatically — keep it, click the dice icon to regenerate, or type your own name.
-2. **Auth**: **SSH Key** is recommended. If you have not imported a key yet, click **+ Import Key** right here and paste the `.pub` public key from Step 1. Password authentication and optional **Cloud-Init** user data are also available.
-3. Review the **Summary** panel and quota bars on the right, then click **Create Instance**.
+1. **Instance Name**: Keep the prefilled random name, click the regenerate icon, or enter your own.
+2. **Auth**: Choose **SSH Key**. Click **+ Import Key** to paste your `.pub` key if not already imported. Password login and `Cloud-Init` user data are also supported.
+3. Review **Summary** on the right, then click **Create Instance**.
 
 ![Create Instance Step 3: Access](../../assets/en/create-step3-access.png)
 
-Wait a few seconds until the instance status becomes **ACTIVE**.
+Wait until the instance status changes to `ACTIVE`.
 
-## 4. Connect via SSH
+## Connect via SSH
 
-Click the instance name to open its **Details** page and copy its campus IPv4 address (e.g., `10.129.x.x`) from the **Network** card.
+Open the instance's **Details** page and copy its IPv4 address from **Network**.
 
 ![Instance Details Page](../../assets/en/instance-detail.png)
 
-Connect from your local terminal:
+Connect from your terminal:
 
 ```bash
 ssh <username>@<ip-address>
 ```
 
-Default usernames for official CLab images:
+Default usernames for official images:
 
-| Distribution | Default Username |
-| ------------ | ---------------- |
-| Debian       | `debian`         |
-| Rocky Linux  | `rocky`          |
-| Ubuntu       | `ubuntu`         |
-| Arch Linux   | `arch`           |
-| Fedora       | `fedora`         |
+| Distribution | Username |
+| ------------ | -------- |
+| Debian       | `debian` |
+| Rocky Linux  | `rocky`  |
+| Ubuntu       | `ubuntu` |
+| Arch Linux   | `arch`   |
+| Fedora       | `fedora` |
 
-Type `yes` to trust the SSH host key fingerprint on first connection. If SSH fails or you need out-of-band access, click **Console** in the top-right corner of the instance page to open the embedded noVNC console.
+Type `yes` to confirm the host fingerprint on first login. To authorize additional devices later, append extra `.pub` lines to `~/.ssh/authorized_keys` without changing ownership or permissions.
 
-::: tip Adding Extra SSH Keys
-You can select one SSH key when launching an instance. To allow additional devices, log in and append extra `.pub` lines to `~/.ssh/authorized_keys` (keep existing ownership and `0600` permissions).
-:::
+## PKU Gateway Authentication
 
-## 5. Authenticating with the PKU Gateway
+Authenticate inside your VM whenever you need external internet access.
 
-Official CLab images already point at `mirrors.pku.edu.cn`, so `apt` / `dnf` / `pacman` work **without gateway login**.
+### Using `clabcli`
 
-If your VM needs external internet access (GitHub, PyPI, Docker Hub, VS Code Remote Server, etc.), authenticate with the PKU ITS gateway from inside the VM.
+Install `clab-guest-tools`:
 
-### Option A: Using `clabcli` (Recommended)
-
-Install `clab-guest-tools` to get the `clabcli` utility:
-
-**Debian / Ubuntu:**
+Debian and Ubuntu:
 
 ```bash
 codename=$(. /etc/os-release && echo "${VERSION_CODENAME}")
@@ -127,23 +108,23 @@ echo "deb [signed-by=/etc/apt/keyrings/lcpu.asc] https://git.pku.edu.cn/api/pack
 sudo apt update && sudo apt install -y clab-guest-tools
 ```
 
-**Rocky Linux:**
+Rocky Linux:
 
 ```bash
 sudo curl -fsSL -o /etc/yum.repos.d/lcpu.repo "https://git.pku.edu.cn/api/packages/lcpu/rpm/el$(rpm -E %{rhel}).repo"
 sudo dnf install -y clab-guest-tools
 ```
 
-Then connect or disconnect from the gateway (password input is hidden):
+Connect or disconnect (password input is hidden):
 
 ```bash
 clabcli connect
 clabcli disconnect
 ```
 
-### Option B: Standalone Python Script
+### Using a Python Script
 
-Save the following script as `login.py` and run `python3 login.py` (uses only Python's standard library):
+Save the script as `login.py` and run `python3 login.py` (standard library only):
 
 ```python
 #!/usr/bin/env python3
@@ -151,7 +132,7 @@ import getpass
 import urllib.parse
 import urllib.request
 
-username = input("PKU ID / Username: ")
+username = input("PKU ID: ")
 password = getpass.getpass("ITS Password: ")
 
 params = urllib.parse.urlencode(
@@ -171,18 +152,18 @@ with urllib.request.urlopen(req, timeout=15) as resp:
     print(resp.read().decode("utf-8", errors="replace"))
 ```
 
-## 6. Transferring Files with `scp`
+## Transfer Files
 
-Use `scp` to copy files or directories between your local machine and your VM:
+Use `scp` to copy files or directories between your computer and your VM:
 
 ```bash
-# Upload a file to your VM's home directory (keep the trailing colon)
+# Upload a file to the home directory (keep the trailing colon)
 scp test.cpp debian@10.129.x.x:
 
-# Upload a directory recursively
+# Upload a directory
 scp -r ./project debian@10.129.x.x:~/project
 
-# Download a file or directory to your current local folder
+# Download a file or directory
 scp debian@10.129.x.x:~/result.txt .
 scp -r debian@10.129.x.x:~/output .
 ```

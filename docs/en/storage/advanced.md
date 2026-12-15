@@ -1,32 +1,32 @@
 ---
-title: Advanced Storage
+title: Boot and Data Disks
 ---
 
-# Advanced Storage
+# Boot and Data Disks
 
-## Formatting & Mounting a New Data Disk
+## Format and Mount a Data Disk
 
-After creating a blank volume and attaching it to your VM, format and mount it inside Linux before storing files.
+After attaching a blank volume to your instance, format and mount it inside Linux.
 
-### 1. Identify the Block Device
+### Identify the Device
 
-Run `lsblk` inside the VM. Typically the system disk is `/dev/sda` and the first extra data disk is `/dev/sdb` (verify by size and empty mountpoint):
+Run `lsblk` inside the VM. The system disk is typically `/dev/sda` and the first extra data disk is `/dev/sdb`:
 
 ```bash
 lsblk
 ```
 
-### 2. Format the Filesystem (First Time Only)
+### Format the Filesystem
 
 ::: danger Warning
-Formatting erases all data on the target device. Double-check the device name (e.g., `/dev/sdb`) before running `mkfs`.
+Formatting erases all existing data on the target device. Verify the device name before running `mkfs`.
 :::
 
 ```bash
 sudo mkfs.ext4 /dev/sdb
 ```
 
-### 3. Mount & Persist in `/etc/fstab`
+### Mount and Persist Across Reboots
 
 ```bash
 sudo mkdir -p /data
@@ -34,7 +34,7 @@ sudo mount /dev/sdb /data
 sudo chown "$USER":"$USER" /data
 ```
 
-Add the disk's UUID to `/etc/fstab` with `nofail` so detaching the data disk later will never block booting:
+Add the UUID to `/etc/fstab` with `nofail` so detaching the disk later does not block boot:
 
 ```bash
 UUID=$(sudo blkid -s UUID -o value /dev/sdb)
@@ -42,41 +42,39 @@ echo "UUID=${UUID} /data ext4 defaults,nofail 0 2" | sudo tee -a /etc/fstab
 sudo mount -a
 ```
 
-## Growing Partitions After Volume Extend
+## Grow Partitions After Extend
 
-After clicking **Extend** on a volume in CLab Console, expand the partition table and filesystem inside Linux.
+After extending a volume in the console, expand the partition and filesystem inside Linux.
 
-### Partitioned System Disk (e.g., `/dev/sda1`)
+### Partitioned System Disk
 
-Inspect your root partition number and filesystem type (`ext4`, `xfs`, or `btrfs`) with `lsblk` and `df -hT`:
+Check the root partition number and filesystem type with `lsblk` and `df -hT`, then run:
 
 ```bash
 # Install growpart if missing (cloud-guest-utils on Debian/Ubuntu, cloud-utils-growpart on Rocky/Fedora)
-# Replace 1 with the actual partition number shown in lsblk
+# Replace 1 with the partition number shown by lsblk
 sudo growpart /dev/sda 1
 
-# ext4:
+# ext4
 sudo resize2fs /dev/sda1
 
-# XFS (e.g., Rocky Linux):
+# XFS
 sudo xfs_growfs /
 
-# Btrfs (e.g., Fedora):
+# Btrfs
 sudo btrfs filesystem resize max /
 ```
 
-### Unpartitioned Raw Data Disk (e.g., `/dev/sdb`)
+### Unpartitioned Raw Data Disk
 
 ```bash
 sudo resize2fs /dev/sdb
 ```
 
-## Launching an Instance from an Existing Bootable Disk
+## Launch from an Existing Bootable Disk
 
-If you **unchecked** **Delete with instance** on your system disk when creating a VM, deleting the VM preserves the bootable volume in **Storage → Volumes**.
+If you unchecked **Delete with instance** on your system disk when creating a VM, deleting the VM keeps the bootable volume in **Storage → Volumes**. To recreate the VM with a new flavor:
 
-To re-create the instance with a different flavor while keeping your OS and files intact:
-
-1. Delete the old instance and wait until its root volume status becomes `available`.
-2. Click **Create Instance**, then switch **Boot Source** in Step 1 from **Image** to **Bootable Disk**.
-3. Pick your preserved bootable volume and the new flavor, then complete the wizard.
+1. Delete the old VM and wait until the root volume becomes `available`.
+2. Open **Create Instance** and switch **Boot Source** in Step 1 to **Bootable Disk**.
+3. Pick the preserved root volume and the new flavor, then finish the wizard.

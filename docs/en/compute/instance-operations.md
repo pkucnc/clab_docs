@@ -1,69 +1,59 @@
 ---
-title: Instances & Flavors
+title: Instances and Flavors
 ---
 
-# Instances & Flavors
+# Instances and Flavors
 
-Open **Compute → Instances** from the left sidebar to inspect and manage all virtual machines in your project.
+Open **Compute → Instances** to inspect and manage all virtual machines in your project.
 
 ![Instances List Page](../../assets/en/instances-list.png)
 
-## Power & Lifecycle Actions
+## Power and Lifecycle Actions
 
-From the instances table or an instance's **Details** page, you can perform the following lifecycle actions:
+The instances list and **Details** page provide the following controls:
 
 ![Instance Details Page](../../assets/en/instance-detail.png)
 
-- **Start / Stop**: Cleanly power instances on or off (Stop prompts for confirmation to prevent accidental shutdowns).
-- **Reboot**: Choose between **Soft Reboot** (graceful OS reboot) and **Hard Reboot** (power-cycle for unresponsive guests).
-- **Unshelve**: Instances left idle for an extended period may be automatically shelved (`SHELVED` / `SHELVED_OFFLOADED`) to free compute capacity while keeping all disks intact. Click **Unshelve** to allocate compute resources and boot the VM back up.
-- **Resume**: Unpauses or resumes instances in `PAUSED` or `SUSPENDED` state.
-- **Delete**: Requires typing the exact instance name to confirm. The system disk is deleted only if **Delete with instance** was enabled at creation; standalone data disks are preserved.
+- **Start and Stop**: Power instances on or off. Stopping prompts for confirmation.
+- **Reboot**: Choose **Soft Reboot** for a graceful OS reboot or **Hard Reboot** when the guest is unresponsive.
+- **Unshelve**: Idle instances may be automatically shelved (`SHELVED` or `SHELVED_OFFLOADED`) while keeping all disks intact. Click **Unshelve** to start the instance again.
+- **Resume**: Restores instances in `PAUSED` or `SUSPENDED` state.
+- **Delete**: Requires typing the instance name to confirm. The root volume is deleted only if **Delete with instance** was enabled at creation; standalone data volumes remain intact.
 
-::: warning Note on Resizing
-In-place flavor resize is not exposed directly in the new console. To move a VM to a different flavor while keeping your system disk, [launch a new instance from its bootable volume](/en/storage/advanced#launching-an-instance-from-an-existing-bootable-disk) or temporarily switch to the legacy UI.
+::: tip Changing Flavor
+In-place resize is not available in the new console. To change a VM's flavor while keeping its root disk, [launch a new instance from its bootable disk](/en/storage/advanced#launch-from-an-existing-bootable-disk).
 :::
 
-## Embedded noVNC Console & Console Log
+## Web Console and Boot Log
 
-If you lose SSH connectivity (for example due to a misconfigured firewall or network config), click **Console** on Overview, Instances, or Instance Details to open the floating noVNC console modal:
+When SSH is unavailable, click **Console** from Overview, Instances, or Instance Details to open the embedded VNC window:
 
 ![Floating noVNC Console Modal](../../assets/en/instance-console-modal.png)
 
-The console toolbar provides:
+The toolbar provides **Paste Text**, **Ctrl+Alt+Del**, **Fit** and **1:1** scaling, **Reboot**, **Reconnect**, **Pop out**, and fullscreen mode. Switch to **Console Log** on the instance page to view serial boot logs.
 
-- **Paste Text**: Send clipboard text to the guest as keystrokes;
-- **Ctrl+Alt+Del**: Send the key combination to the VM;
-- **Fit / 1:1**: Toggle viewport scaling or native pixel resolution;
-- **Reboot / Reconnect**: Trigger a reboot or re-establish the VNC WebSocket;
-- **Pop out / Fullscreen**: Open the console in a full browser tab or fullscreen view.
+## Attach and Detach Volumes
 
-Switch to the **Console Log** tab on the Instance Details page to inspect serial boot logs (`console=ttyS0` is enabled on all official CLab images).
+Open the **Volumes** tab on an instance's detail page to attach available disks or detach non-root data disks. See [Boot and Data Disks](/en/storage/advanced) for formatting and mounting inside Linux.
 
-## Attaching & Detaching Volumes
+## SSH Keys
 
-Open the **Volumes** tab on an instance's detail page to **Attach** available volumes or **Detach** non-root data disks. See [Advanced Storage](/en/storage/advanced) for formatting and mounting disks inside Linux.
-
-## Managing SSH Keys
-
-Navigate to **Compute → SSH Keys** to inspect imported public keys and fingerprints, or delete keys you no longer need.
+Open **Compute → SSH Keys** to view or remove imported public keys.
 
 ![SSH Keys Page](../../assets/en/keypairs.png)
 
-Click **+ Import Key** to register a new `.pub` public key. Removing a key from the console does **not** remove it from `~/.ssh/authorized_keys` inside already-created instances.
+Click **+ Import Key** to paste a `.pub` public key. Removing a key from the console does not affect existing instances.
 
 ![Import SSH Key Modal](../../assets/en/keypairs-import-modal.png)
 
 ## Flavor Specifications
 
-CLab provides 27 public diskless (`Disk=0`) flavors across three pools — all instances boot from persistent Cinder volumes:
+CLab provides P, L, and E series flavors. All instances use persistent volumes for their system disk:
 
-| Series                 | Target Workload                                       | Available Flavors (vCPU / RAM)                                                                                                                                       |
-| ---------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **P-series** (default) | Playgrounds: daily learning, coursework, web services | `p1` (1C/1G), `p2` (2C/2G), `p3` (2C/4G), `p4` (4C/4G), `p5` (4C/8G), `p6` (8C/8G), `p7` (8C/16G), `p8` (12C/24G)                                                    |
-| **L-series**           | Labs & Courses: compilation, medium parallel tasks    | `l1` (4C/8G), `l2` (8C/16G), `l3` (12C/24G), `l4` (12C/48G), `l5` (24C/48G), `l6` (24C/96G), `l7` (48C/96G), `l8` (48C/144G), `l9` (96C/192G)                        |
-| **E-series**           | Elite Computing: large-memory & high-core research    | `e1` (8C/16G), `e2` (8C/32G), `e3` (16C/32G), `e4` (16C/64G), `e5` (32C/64G), `e6` (32C/128G), `e7` (64C/128G), `e8` (64C/256G), `e9` (128C/256G), `e10` (128C/512G) |
+| Series   | Intended Use                     | Flavors (vCPU and RAM)                                                                                                                                               |
+| -------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P-series | Daily learning and small apps    | `p1` (1C/1G), `p2` (2C/2G), `p3` (2C/4G), `p4` (4C/4G), `p5` (4C/8G), `p6` (8C/8G), `p7` (8C/16G), `p8` (12C/24G)                                                    |
+| L-series | Course labs and medium workloads | `l1` (4C/8G), `l2` (8C/16G), `l3` (12C/24G), `l4` (12C/48G), `l5` (24C/48G), `l6` (24C/96G), `l7` (48C/96G), `l8` (48C/144G), `l9` (96C/192G)                        |
+| E-series | Large memory and parallel tasks  | `e1` (8C/16G), `e2` (8C/32G), `e3` (16C/32G), `e4` (16C/64G), `e5` (32C/64G), `e6` (32C/128G), `e7` (64C/128G), `e8` (64C/256G), `e9` (128C/256G), `e10` (128C/512G) |
 
-::: tip Default Project Quota
-Standard personal projects start with **4 vCPU / 4 GiB RAM / 4 instances / 100 GiB SSD / 200 GiB HDD**. Flavors exceeding your remaining quota are dimmed and labeled _Exceeds quota_ during creation.
-:::
+Standard personal projects default to 4 vCPU, 4 GiB RAM, 4 instances, 100 GiB SSD, and 200 GiB HDD. Flavors above remaining quota are marked _Exceeds quota_.

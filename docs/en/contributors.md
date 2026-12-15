@@ -1,12 +1,10 @@
 ---
-title: Contributors & Acknowledgements
+title: Contributors
 ---
 
-# Contributors
+# Contributors and Acknowledgements
 
-PKU CLab is made possible by the dedication and contributions of the following members and volunteers.
-
-## Development & Operations Team
+## Development and Operations
 
 - [Yuanhang Sun (Founder)](https://github.com/leavelet)
 - [Jiashen Wei](https://github.com/wjsoj)
@@ -19,26 +17,19 @@ PKU CLab is made possible by the dedication and contributions of the following m
 - [Bohai Li](https://github.com/000lbh)
 - [Zhuofeng Wang](https://github.com/wzf03)
 
-## Testing Group
+## Testing and Visual Assets
 
-Thank you to the 60+ students who participated in Alpha and pre-launch Beta testing and provided invaluable feedback.
+- Thank you to the 60+ students who participated in Alpha and Beta testing.
+- Welcome banner photograph by [Qiankang Zhou](https://github.com/wszqkzqk), licensed under CC BY-SA 4.0.
+- Project logo by [Zhiyong Zhuo](https://github.com/zhuozhiyongde).
 
-## Visual Assets
+## Acknowledgements
 
-- Welcome banner photograph by [Qiankang Zhou](https://github.com/wszqkzqk), licensed under CC BY-SA 4.0
-- Project logo designed by [Zhiyong Zhuo](https://github.com/zhuozhiyongde)
+- [OpenStack](https://www.openstack.org/): Cloud infrastructure platform.
+- [USTC Vlab](https://vlab.ustc.edu.cn): Inspiration and reference.
+- [OpenStack Skyline](https://github.com/lcpu-club/skyline-console): API gateway and legacy console foundation.
+- [VitePress](https://vitepress.dev/): Documentation site generator.
 
-# Acknowledgements
+## Join Us
 
-We are grateful to the following communities and open-source projects:
-
-- [OpenStack](https://www.openstack.org/): Core cloud infrastructure platform
-- [USTC Vlab](https://vlab.ustc.edu.cn): Inspiration for building a campus-wide student cloud
-- [OpenStack Skyline](https://github.com/lcpu-club/skyline-console): API gateway and legacy console foundation
-- [VitePress](https://vitepress.dev/): Static documentation generator
-
-And all faculty members and students who have supported PKU CLab.
-
-# Join Us
-
-Interested in cloud infrastructure, Linux systems, or frontend engineering? Join the Peking University Linux Club (LCPU) by emailing `linuxclub@pku.edu.cn`.
+Students interested in cloud infrastructure, Linux systems, or frontend engineering are welcome to join the Peking University Linux Club (LCPU) via `linuxclub@pku.edu.cn`.

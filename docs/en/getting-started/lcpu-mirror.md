@@ -1,20 +1,20 @@
 ---
-title: Campus Mirrors & NTP
+title: Mirrors and NTP
 ---
 
-# Campus Mirrors & NTP
+# Mirrors and NTP
 
-The Peking University Open Source Mirror (`mirrors.pku.edu.cn`) is hosted on campus and works at high speed **without ITS gateway authentication**.
+The Peking University mirror (`mirrors.pku.edu.cn`) is hosted on campus and works without gateway authentication.
 
-::: tip Already Configured on Official CLab Images
-If you launched your VM from a current official CLab image (Debian 12/13/Sid, Ubuntu 22.04–26.10, Rocky Linux 8/9/10, or Arch Linux), **both PKU package mirrors and campus NTP (`chrony`) are already pre-configured**. See [Official & Custom Images](/en/getting-started/images).
+::: tip Pre-configured on Official Images
+Current official CLab images (Debian, Ubuntu, Rocky Linux, and Arch Linux) already configure PKU mirrors and campus NTP. See [Images](/en/getting-started/images).
 
-Use the manual steps below only for legacy instances or your own custom-uploaded images.
+Use the manual commands below only on legacy instances or custom-uploaded images.
 :::
 
-## Manual PKU Mirror Setup
+## Configure PKU Mirrors
 
-### Debian 12 / 13 (DEB822)
+### Debian 12 and Debian 13
 
 ```bash
 sudo sed -i 's|deb\.debian\.org|mirrors.pku.edu.cn|g; s|security\.debian\.org|mirrors.pku.edu.cn|g' \
@@ -22,7 +22,7 @@ sudo sed -i 's|deb\.debian\.org|mirrors.pku.edu.cn|g; s|security\.debian\.org|mi
 sudo apt update
 ```
 
-For legacy `/etc/apt/sources.list`:
+For `/etc/apt/sources.list`:
 
 ```bash
 sudo sed -i 's|http://deb\.debian\.org|https://mirrors.pku.edu.cn|g; s|http://security\.debian\.org|https://mirrors.pku.edu.cn|g' \
@@ -30,7 +30,7 @@ sudo sed -i 's|http://deb\.debian\.org|https://mirrors.pku.edu.cn|g; s|http://se
 sudo apt update
 ```
 
-### Ubuntu 24.04 / 26.04 (DEB822)
+### Ubuntu 24.04 and Ubuntu 26.04
 
 ```bash
 sudo sed -i 's|//[^/]*ubuntu\.com|//mirrors.pku.edu.cn|g' /etc/apt/sources.list.d/ubuntu.sources
@@ -44,7 +44,7 @@ sudo sed -i 's|//[^/]*ubuntu\.com|//mirrors.pku.edu.cn|g' /etc/apt/sources.list
 sudo apt update
 ```
 
-### Rocky Linux 9 / 10
+### Rocky Linux 9 and Rocky Linux 10
 
 ```bash
 sudo sed -e 's|^mirrorlist=|#mirrorlist=|g' \
@@ -70,24 +70,22 @@ sudo dnf makecache
 
 ### Arch Linux
 
-Prepend the following line to `/etc/pacman.d/mirrorlist`:
+Prepend the following line to `/etc/pacman.d/mirrorlist`, then run `sudo pacman -Syy`:
 
 ```plain
 Server = https://mirrors.pku.edu.cn/archlinux/$repo/os/$arch
 ```
 
-Then run `sudo pacman -Syy`.
+## Configure Campus NTP
 
-## Manual Campus NTP Setup
-
-PKU provides on-campus NTP servers at `162.105.129.88` and `162.105.129.122` (accessible without ITS login). On custom images using `chrony`, configure `/etc/chrony/chrony.conf` (Debian/Ubuntu) or `/etc/chrony.conf` (Rocky/Fedora/Arch):
+PKU provides campus NTP servers at `162.105.129.88` and `162.105.129.122`. After installing `chrony`, add these servers to `/etc/chrony/chrony.conf` on Debian and Ubuntu, or `/etc/chrony.conf` on Rocky Linux, Fedora, and Arch Linux:
 
 ```ini
 server 162.105.129.88 iburst
 server 162.105.129.122 iburst
 ```
 
-Enable the service and verify synchronization:
+Enable the service and verify time sync:
 
 ```bash
 sudo systemctl enable --now chronyd 2>/dev/null || sudo systemctl enable --now chrony

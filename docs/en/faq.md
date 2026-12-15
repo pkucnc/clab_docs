@@ -2,40 +2,40 @@
 title: FAQ
 ---
 
-# Frequently Asked Questions
+# FAQ
 
-## How do I switch between the New UI and Legacy UI?
+## Switching Between New and Legacy Console
 
-Click **Switch to Old UI** in the top bar of the new CLab Console to return to legacy Skyline, or click **Switch to New UI** in legacy Skyline's header to switch back. Both interfaces share the same login session and OpenStack backend — switching never disrupts running instances or data.
+Click **Switch to Old UI** in the new console header to return to the legacy interface, or click **Switch to New UI** in the legacy header to switch back. Both interfaces share the same login session and resources; switching does not affect running instances or data.
 
-## Do I need to manually configure PKU mirrors or NTP on new VMs?
+## Package Mirrors and NTP on Official Images
 
-**No.** Current official CLab images (Debian 12/13/Sid, Ubuntu 22.04–26.10, Rocky Linux 8/9/10, and Arch Linux) come pre-configured with `mirrors.pku.edu.cn` and PKU campus NTP (`162.105.129.88` and `162.105.129.122`), so `apt` / `dnf` / `pacman` work at campus speed even without ITS login (Fedora keeps its upstream GeoIP metalink). See [Official & Custom Images](/en/getting-started/images).
+Current official images (Debian, Ubuntu, Rocky Linux, and Arch Linux) come pre-configured with `mirrors.pku.edu.cn` and campus NTP, so system packages update and install without gateway login. Fedora keeps upstream mirrors. See [Images](/en/getting-started/images).
 
-## Why does SSH fail with `Permission denied (publickey)`?
+## SSH Authentication Failure
 
-Check these items in order:
+If SSH returns `Permission denied (publickey)`, check the following:
 
-1. **Username**: Use `debian` for Debian, `ubuntu` for Ubuntu, `rocky` for Rocky Linux, `arch` for Arch Linux, or `fedora` for Fedora (not `root`).
-2. **Matching private key**: Make sure `~/.ssh/id_ed25519` (or `ssh -i /path/to/key`) matches the public key selected when launching the VM.
-3. **Out-of-band recovery**: Click **Console** on the instance page to open the embedded noVNC console and inspect SSH settings directly.
+1. **Username**: Use `debian`, `ubuntu`, `rocky`, `arch`, or `fedora` rather than `root`.
+2. **Matching key**: Verify that your local private key matches the public key selected when launching the VM.
+3. **Fallback access**: Click **Console** on the instance page to open the web VNC console and inspect SSH settings.
 
-## Why can't my VM reach GitHub, PyPI, or Docker Hub?
+## External Internet Access
 
-Like any other device on the PKU campus network, instances on `pku-new` / `pku` (or routed via an external router) can reach campus resources (`mirrors.pku.edu.cn`, NTP) immediately, but require [PKU ITS gateway authentication](/en/getting-started/introduction#authenticating-with-the-pku-gateway) for external internet access.
+Instances connected to the campus network or an external router can reach campus services (`mirrors.pku.edu.cn` and campus NTP) immediately. To access external sites such as GitHub, PyPI, or Docker Hub, [authenticate with the PKU gateway](/en/getting-started/introduction#pku-gateway-authentication) inside the VM.
 
-## My instance status changed to `SHELVED_OFFLOADED` — did I lose my data?
+## Shelved Instances (`SHELVED_OFFLOADED`)
 
-**No.** Idle instances may be automatically shelved to reclaim unused CPU/RAM capacity while keeping all disks intact. Go to **Compute → Instances** and click **Unshelve** to start your instance back up with all data preserved.
+Idle instances may be automatically shelved to release unused compute capacity while keeping all disk data intact. Open **Compute → Instances** and click **Unshelve** to start the instance again.
 
-## Why can't I create Volume Snapshots?
+## Volume Snapshots and Backups
 
-Volume snapshots are disabled platform-wide (quota `0`). Please use **Storage → Volumes → Backup** on `SSD` volumes instead — see [Volume Backups & Restore](/en/storage/volume-snapshots-and-backups).
+Volume snapshots are disabled platform-wide (quota 0). Use SSD volume backups instead; see [Backups and Restore](/en/storage/volume-snapshots-and-backups).
 
-## Why does SSH Key management only allow importing public keys?
+## Import-Only SSH Keys
 
-As a security best practice, private keys should never be generated on or transmitted through a web server. Generate your keypair locally with `ssh-keygen -t ed25519` and import only the `.pub` public key.
+To keep private keys off the server, the new console only imports public keys. Generate a keypair locally with `ssh-keygen -t ed25519` and upload the `.pub` public key.
 
-## What if the default project quota isn't enough?
+## Quota Limits
 
-Personal projects default to `4 vCPU / 4 GiB RAM / 100 GiB SSD / 200 GiB HDD / 1 Router / 1 Floating IP`. For course or research projects that require higher quotas, contact the LCPU operations team.
+Personal projects default to 4 vCPU, 4 GiB RAM, 100 GiB SSD, 200 GiB HDD, 1 router, and 1 floating IP. Contact the LCPU operations team if your course or research project requires higher quotas.

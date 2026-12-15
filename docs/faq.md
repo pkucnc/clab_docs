@@ -4,40 +4,38 @@ title: 常见问题
 
 # 常见问题
 
-## 如何切换新版与旧版控制台？
+## 切换新版与旧版控制台
 
-在新版控制台顶栏点击 **切换旧版** 可返回旧版 Skyline 界面；在旧版控制台顶栏点击 **切换新版界面** 可随时切回新版控制台。两个界面共享同一套登录会话与 OpenStack 后端数据，切换不会影响任何运行中的云主机或数据。
+在新版控制台顶栏点击“切换旧版”可以返回旧版界面，在旧版顶栏点击“切换新版界面”可以随时切回新版。两种界面共享相同的账号会话与后端资源，切换不会影响正在运行的实例与数据。
 
-## 创建云主机后需要自己换北大软件源或配 NTP 吗？
+## 官方镜像软件源与时间同步
 
-**不需要。** 如果您选择的是 CLab 提供的最新版官方镜像（Debian 12/13/Sid、Ubuntu 22.04–26.10、Rocky Linux 8/9/10、Arch Linux），系统已默认配置好北京大学镜像站 `mirrors.pku.edu.cn` 与校内 NTP（`162.105.129.88`、`162.105.129.122`），即使未登录外网网关也可以高速执行 `apt` / `dnf` / `pacman` 更新与安装（Fedora 保留上游 GeoIP metalink）。详见[官方镜像与自定义镜像](/getting-started/images)。
+最新版官方镜像（Debian、Ubuntu、Rocky Linux 与 Arch Linux）已默认配置北京大学镜像站 `mirrors.pku.edu.cn` 与校内 NTP，无需手动修改即可更新和安装系统软件包。Fedora 保留官方默认源。详见[镜像说明](/getting-started/images)。
 
-## 为什么 SSH 连接时提示 `Permission denied (publickey)`？
+## SSH 密钥登录失败
 
-请逐项检查：
+出现 `Permission denied (publickey)` 时，请依次确认以下事项：
 
-1. **用户名是否正确**：Debian 用 `debian`、Ubuntu 用 `ubuntu`、Rocky Linux 用 `rocky`、Arch Linux 用 `arch`、Fedora 用 `fedora`（不要用 `root`）。
-2. **本地私钥是否匹配**：确认本地 `~/.ssh/id_ed25519`（或 `ssh -i <私钥路径>`）与创建云主机时选择的公钥配对。
-3. **如忘记绑定密钥或误改配置**：可通过控制台的 **控制台（noVNC）** 按钮直接进入虚拟机终端排查。
+1. **登录用户名**：Debian 使用 `debian`，Ubuntu 使用 `ubuntu`，Rocky Linux 使用 `rocky`，Arch Linux 使用 `arch`，Fedora 使用 `fedora`，不要使用 `root`。
+2. **本地私钥匹配**：确认本地使用的私钥与创建实例时选中的公钥成对。
+3. **应急排查**：点击实例页面上的“控制台”按钮打开网页 VNC 排查配置。
 
-## 为什么云主机连不上外网（GitHub / PyPI / Docker Hub）？
+## 访问校外网络
 
-接入校园网（`pku-new` / `pku`）或通过外部路由器出网的云主机与普通校内设备一致，默认只能访问校内资源（如 `mirrors.pku.edu.cn`）。访问校外互联网前请在云主机内[登录校园网网关](/getting-started/introduction#登录校园网网关)。
+云主机接入校园网或通过外部路由器出网后，可以直接访问校内资源（如 `mirrors.pku.edu.cn` 与校内 NTP）。如需访问 GitHub、PyPI 或 Docker Hub 等校外站点，请在云主机内[登录校园网网关](/getting-started/introduction#登录校园网网关)。
 
-## 我的云主机状态变成 `SHELVED_OFFLOADED`（已归档）怎么办？
+## 实例状态变为 `SHELVED_OFFLOADED`
 
-为节约公共计算资源，长期处于极低负载或闲置状态的云主机可能会被系统自动归档（Shelve），此时 CPU 与内存资源会临时释放，但**您的云硬盘数据完全保留**。
+长期闲置的实例可能会被系统自动归档，此时会临时回收计算资源，但云硬盘中的全部数据都会完整保留。在“云主机”页面点击对应实例的“取消归档”按钮即可恢复开机。
 
-前往 **计算 → 云主机**，点击该实例的 **取消归档** 按钮即可重新启动并恢复全部数据。
+## 云硬盘快照与备份
 
-## 为什么无法创建云硬盘快照（Snapshot）？
+平台已禁用云硬盘快照功能，快照配额为 0。请使用 SSD 云硬盘的备份功能保护数据，详见[备份与恢复](/storage/volume-snapshots-and-backups)。
 
-CLab 平台已统一禁用快照功能（快照配额为 `0`），请使用 **存储 → 云硬盘 → 备份** 功能对 `SSD` 云硬盘进行备份，详见[云硬盘备份与恢复](/storage/volume-snapshots-and-backups)。
+## 仅支持导入 SSH 公钥
 
-## 为什么新版控制台创建 SSH 密钥只能“导入”不能自动生成？
+为了保证私钥安全，新版控制台不提供服务端生成私钥功能。请在本地电脑执行 `ssh-keygen -t ed25519` 生成密钥对，并将 `.pub` 公钥内容导入控制台。
 
-出于私钥安全最佳实践，新版控制台要求在您自己的设备上使用 `ssh-keygen -t ed25519` 生成密钥对并仅上传公钥（`.pub`），确保私钥永不离开您的本地设备。
+## 配额不足
 
-## 个人默认配额不够用怎么办？
-
-普通个人项目默认配额为 `4 vCPU / 4 GiB 内存 / 100 GiB SSD / 200 GiB HDD / 1 路由器 / 1 浮动 IP`。如因教学课程或科研项目需要更高配额，请联系 LCPU 运维团队或加入 CLab 交流群咨询申请方式。
+普通个人项目默认配额为 4 核 CPU、4 GiB 内存、100 GiB SSD、200 GiB HDD、1 个路由器与 1 个浮动 IP。如需因教学或科研申请更高配额，请联系 LCPU 运维团队。

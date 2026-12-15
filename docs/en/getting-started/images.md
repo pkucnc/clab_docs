@@ -1,50 +1,38 @@
 ---
-title: Official & Custom Images
+title: Images
 ---
 
-# Official & Custom Images
+# Images
 
-CLab operates an automated image-building pipeline that rebuilds, smoke-tests, audits, and publishes official `raw` cloud images every week so new instances boot fast and work out of the box on campus.
+CLab rebuilds official cloud images weekly so new instances launch with current updates and campus defaults already configured.
 
-## Official Image Catalog
+## Official Images
 
-Choose from the following actively maintained official images when launching an instance:
+| Category    | Available Images                                                           | Username | Pre-configured Mirror     |
+| ----------- | -------------------------------------------------------------------------- | -------- | ------------------------- |
+| Debian      | `Debian 13 (Trixie)` (default), `Debian 12 (Bookworm)`, `Debian Sid`       | `debian` | `mirrors.pku.edu.cn`      |
+| Rocky Linux | `Rocky Linux 10`, `Rocky Linux 9`, `Rocky Linux 8`                         | `rocky`  | `mirrors.pku.edu.cn`      |
+| Ubuntu      | `Ubuntu 26.10`, `Ubuntu 26.04 LTS`, `Ubuntu 24.04 LTS`, `Ubuntu 22.04 LTS` | `ubuntu` | `mirrors.pku.edu.cn`      |
+| Arch Linux  | `Arch Linux`                                                               | `arch`   | `mirrors.pku.edu.cn`      |
+| Fedora      | `Fedora 45`                                                                | `fedora` | Official upstream mirrors |
 
-| Category    | Images                                                                     | Default SSH User | Pre-configured PKU Mirror  |
-| ----------- | -------------------------------------------------------------------------- | ---------------- | -------------------------- |
-| Debian      | `Debian 13 (Trixie)` (default), `Debian 12 (Bookworm)`, `Debian Sid`       | `debian`         | Yes (`mirrors.pku.edu.cn`) |
-| Rocky Linux | `Rocky Linux 10`, `Rocky Linux 9`, `Rocky Linux 8`                         | `rocky`          | Yes (`mirrors.pku.edu.cn`) |
-| Ubuntu      | `Ubuntu 26.10`, `Ubuntu 26.04 LTS`, `Ubuntu 24.04 LTS`, `Ubuntu 22.04 LTS` | `ubuntu`         | Yes (`mirrors.pku.edu.cn`) |
-| Arch Linux  | `Arch Linux` (rolling latest)                                              | `arch`           | Yes (`mirrors.pku.edu.cn`) |
-| Fedora      | `Fedora 45`                                                                | `fedora`         | Upstream GeoIP metalink    |
+## Pre-configured Defaults
 
-::: tip Why Official Images?
-All official images are stored in `raw` format with UEFI/Q35 + `virtio-scsi` metadata, enabling fast copy-on-write volume provisioning and optimal disk/network throughput.
-:::
+Instances created from these official images include the following settings out of the box:
 
-## Pre-configured Out of the Box
+- **PKU package mirrors**: Debian, Ubuntu, Rocky Linux, and Arch Linux point to `mirrors.pku.edu.cn` so system packages install and update without gateway login. Fedora keeps upstream mirrors because it is not hosted on `mirrors.pku.edu.cn`.
+- **Campus NTP and timezone**: `chrony` is enabled against PKU NTP servers (`162.105.129.88` and `162.105.129.122`) with timezone set to UTC+8 (`Asia/Singapore`).
+- **DNS**: Campus DNS is assigned automatically over DHCP.
+- **System defaults**: Guest agent is installed and `/tmp` is mounted in memory; SELinux is disabled on Rocky Linux and Fedora to avoid container and lab permission issues; images are rebuilt weekly with fresh updates and generate unique host identities and SSH host keys on first boot.
 
-Instances launched from official CLab images require **zero manual setup** for campus infrastructure and common Linux tuning:
+## Upload a Custom Image
 
-- **PKU Campus Package Mirrors**: Debian (including security updates), Ubuntu, Rocky Linux (including EPEL), and Arch Linux are pre-configured to use `mirrors.pku.edu.cn`, allowing high-speed package updates without ITS gateway login. (Fedora keeps its default upstream GeoIP metalink because Fedora is not hosted on `mirrors.pku.edu.cn`.)
-- **Campus NTP & Timezone**: `chrony` is enabled and synced against PKU campus NTP servers (`162.105.129.88` and `162.105.129.122`), with timezone set to `Asia/Singapore` (UTC+8).
-- **Automatic DNS**: Campus DNS (`162.105.129.122`) is delivered via Neutron/OVN DHCP, with passive `systemd-resolved` fallback (`162.105.129.122`, `162.105.129.88`) where applicable.
-- **Cloud & Performance Defaults**:
-  - `qemu-guest-agent` pre-installed and enabled (`os_require_quiesce=true`) for graceful shutdowns and consistent backups;
-  - TCP `BBR` + `fq` enabled, and raised `inotify` limits (`fs.inotify.max_user_watches=524288`, `max_user_instances=1024`) for IDEs and dev watchers;
-  - `/tmp` mounted on `tmpfs` and `fstrim.timer` enabled for automatic discard;
-  - SELinux disabled (`selinux=0`) on Rocky Linux and Fedora to minimize container/lab permission friction;
-  - `UseDNS no` in `sshd` and serial console (`console=ttyS0`) enabled for clean console logs.
-- **Weekly Rebuilds & Clean Sealing**: Every image is rebuilt weekly with up-to-date security patches and sealed offline via `virt-sysprep` so every new VM generates its own fresh `/etc/machine-id` and SSH host keys on first boot.
-
-## Uploading Custom Images
-
-If you need a specialized OS or custom kernel, navigate to **Compute → Images** in the left sidebar to manage your project's private images.
+Open **Compute → Images** in the sidebar to manage your project's private images.
 
 ![Custom Images Page](../../assets/en/images.png)
 
-Click **+ Upload Image**, specify the image name, disk format (`qcow2`, `raw`, `iso`, `vmdk`, `vdi`, etc.), minimum disk size, and select your local image file:
+Click **+ Upload Image**, enter a name, pick the disk format (`qcow2`, `raw`, `iso`, `vmdk`, `vdi`, etc.) and minimum disk size, and select your image file:
 
 ![Upload Image Modal](../../assets/en/images-upload-modal.png)
 
-Once uploaded, your image appears under the **Custom** tab in Step 1 (**Boot Source**) of the **Create Instance** wizard.
+After upload completes, select the image under **Boot Source → Custom** in Step 1 of **Create Instance**.

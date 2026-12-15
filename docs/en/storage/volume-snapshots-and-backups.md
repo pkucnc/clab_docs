@@ -1,35 +1,32 @@
 ---
-title: Volume Backups & Restore
+title: Backups and Restore
 ---
 
-# Volume Backups & Restore
+# Backups and Restore
 
-Before major OS upgrades, risky edits, or milestone experiments, use **Volume Backups** to protect your important `SSD` data.
+Create volume backups before major upgrades or risky configuration changes.
 
 ::: warning Volume Snapshots Disabled
-Volume **Snapshots** are disabled platform-wide on CLab (quota is `0`). Use **Backups** instead to protect your volumes.
+Volume snapshots are disabled on CLab (quota is 0). Use backups to protect important data.
 :::
 
-## Backup Policy & Limits
+## Backup Policy
 
-- **Supported class**: Backups are enabled for **`SSD`** volumes.
-- **Independent storage**: Backups are written to an external erasure-coded object/block storage pool (Sigstore), physically isolated from primary volume storage.
-- **Quota**: Personal projects can keep up to **`10`** backups by default.
-- **Online backups**: Thanks to `qemu-guest-agent` pre-installed on official images, `in-use` `SSD` volumes can be backed up online; for databases or maximum consistency, backing up during low I/O or while stopped is still recommended.
+- Backups are supported for **SSD** volumes and stored independently from primary disks.
+- Personal projects can keep up to 10 backups by default.
+- In-use SSD volumes can be backed up online; for databases or heavy writes, backing up while stopped or idle gives better consistency.
 
-## Creating a Backup
+## Create a Backup
 
 1. Open **Storage → Volumes**.
-2. Locate the `SSD` volume you want to back up and click the **Backup** icon in its row actions.
-3. Enter a descriptive backup name and confirm.
+2. Click the **Backup** icon on the target SSD volume.
+3. Enter a backup name and confirm. Wait until status changes from `creating` to `available`.
 
-The backup starts in `creating` status and transitions to `available` once complete.
+## Restore and Delete Backups
 
-## Viewing & Restoring Backups
-
-Navigate to **Storage → Backups** to manage existing backups:
+Open **Storage → Backups** to view existing backups:
 
 ![Backups Page](../../assets/en/backups.png)
 
-- **Restore**: Click **Restore** on a backup and select a target volume to restore into (**Warning: restoring overwrites all existing data on the target volume**).
-- **Delete**: Remove outdated backups to free up your backup count quota.
+- **Restore**: Click **Restore** and choose a target volume. Restoring overwrites existing data on the target volume.
+- **Delete**: Remove old backups when no longer needed to free backup quota.

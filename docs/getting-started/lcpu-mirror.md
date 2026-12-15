@@ -1,20 +1,20 @@
 ---
-title: 校内镜像站与时间同步
+title: 镜像站与时间同步
 ---
 
-# 校内镜像站与时间同步
+# 镜像站与时间同步
 
-北京大学开源软件镜像站 `mirrors.pku.edu.cn` 位于校园网内，下载速度快且**无需登录网关即可访问**。
+北京大学开源软件镜像站 `mirrors.pku.edu.cn` 位于校内，下载速度快，且无需登录网关即可访问。
 
-::: tip 新版官方镜像已默认配置
-如果您使用的是 CLab 提供的最新版官方镜像（Debian 12/13/Sid、Ubuntu 22.04–26.10、Rocky Linux 8/9/10、Arch Linux），**系统软件源与校内 NTP 时间同步均已在镜像中预先配置完成，无需重复操作**。详见[官方镜像与自定义镜像](/getting-started/images)。
+::: tip 新版官方镜像无需手动配置
+如果您使用的是最新版 CLab 官方镜像（Debian、Ubuntu、Rocky Linux 与 Arch Linux），软件源与校内 NTP 时间同步均已在镜像内预先配置完成，无需再执行下方命令。详见[镜像说明](/getting-started/images)。
 
-以下手动配置方法适用于历史实例或您自行上传的自定义镜像。
+以下配置仅适用于旧实例或自定义上传的镜像。
 :::
 
-## 手动配置北大软件源
+## 配置北大软件源
 
-### Debian 12 / 13（DEB822 格式）
+### Debian 12 与 Debian 13
 
 ```bash
 sudo sed -i 's|deb\.debian\.org|mirrors.pku.edu.cn|g; s|security\.debian\.org|mirrors.pku.edu.cn|g' \
@@ -22,7 +22,7 @@ sudo sed -i 's|deb\.debian\.org|mirrors.pku.edu.cn|g; s|security\.debian\.org|mi
 sudo apt update
 ```
 
-如仍使用旧版 `/etc/apt/sources.list`：
+如系统仍使用 `/etc/apt/sources.list`：
 
 ```bash
 sudo sed -i 's|http://deb\.debian\.org|https://mirrors.pku.edu.cn|g; s|http://security\.debian\.org|https://mirrors.pku.edu.cn|g' \
@@ -30,7 +30,7 @@ sudo sed -i 's|http://deb\.debian\.org|https://mirrors.pku.edu.cn|g; s|http://se
 sudo apt update
 ```
 
-### Ubuntu 24.04 / 26.04（DEB822 格式）
+### Ubuntu 24.04 与 Ubuntu 26.04
 
 ```bash
 sudo sed -i 's|//[^/]*ubuntu\.com|//mirrors.pku.edu.cn|g' /etc/apt/sources.list.d/ubuntu.sources
@@ -44,7 +44,7 @@ sudo sed -i 's|//[^/]*ubuntu\.com|//mirrors.pku.edu.cn|g' /etc/apt/sources.list
 sudo apt update
 ```
 
-### Rocky Linux 9 / 10
+### Rocky Linux 9 与 Rocky Linux 10
 
 ```bash
 sudo sed -e 's|^mirrorlist=|#mirrorlist=|g' \
@@ -70,24 +70,22 @@ sudo dnf makecache
 
 ### Arch Linux
 
-编辑 `/etc/pacman.d/mirrorlist`，在文件顶部添加：
+在 `/etc/pacman.d/mirrorlist` 顶部插入以下一行，随后执行 `sudo pacman -Syy`：
 
 ```plain
 Server = https://mirrors.pku.edu.cn/archlinux/$repo/os/$arch
 ```
 
-然后执行 `sudo pacman -Syy`。
+## 配置校内 NTP 时间同步
 
-## 手动配置校内 NTP 时间同步
-
-CLab 校内提供低延迟 NTP 服务器 `162.105.129.88` 与 `162.105.129.122`，无需登录外网网关即可同步系统时间。如自定义镜像未配置 `chrony`，可安装并写入如下配置（Debian/Ubuntu 为 `/etc/chrony/chrony.conf`，Rocky/Fedora/Arch 为 `/etc/chrony.conf`）：
+校内提供 NTP 服务器 `162.105.129.88` 与 `162.105.129.122`，无需登录外网网关即可使用。安装 `chrony` 后，将以下内容写入配置文件（Debian 与 Ubuntu 位于 `/etc/chrony/chrony.conf`，Rocky Linux、Fedora 与 Arch Linux 位于 `/etc/chrony.conf`）：
 
 ```ini
 server 162.105.129.88 iburst
 server 162.105.129.122 iburst
 ```
 
-重启服务并确认同步状态：
+启动服务并检查同步状态：
 
 ```bash
 sudo systemctl enable --now chronyd 2>/dev/null || sudo systemctl enable --now chrony

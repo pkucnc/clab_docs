@@ -1,42 +1,37 @@
 ---
-title: Routers & Floating IPs
+title: Routers and Floating IPs
 ---
 
-# Routers & Floating IPs
+# Routers and Floating IPs
 
-When instances run inside a private VPC (for example `192.168.10.0/24`):
+Inside a private VPC, a router connects private subnets to the campus external network, and a floating IP maps a campus IP address directly to a private instance.
 
-- A **Router** connects private subnets to the external campus network (`pku-new` / `pku`) via SNAT so VMs can reach campus mirrors, NTP, and the internet after ITS login.
-- A **Floating IP** is a campus IP address allocated from the external network pool that you can associate with any VPC instance port for direct inbound SSH or HTTP access from campus.
+## Manage Routers
 
-## Managing Routers
-
-Navigate to **Network → Routers** to inspect your project's routers, external gateway IPs, and attached subnets.
+Open **Network → Routers** to view routers, external gateway IPs, and attached subnets.
 
 ![Routers Page](../../assets/en/routers.png)
 
-- If you enabled **Attach external router** in **Create VPC**, your router and subnet interface are already configured automatically.
-- To create a router manually, click **+ Create Router**, set a name, and select an external network (`pku-new` recommended).
-- Click **Attach Subnet** on a router row to connect additional private subnets to the same external gateway.
+- If you checked **Attach external router** in **Create VPC**, the router and subnet link are created automatically.
+- Click **+ Create Router** to create a router manually and pick an external network (`pku-new` recommended).
+- Click **Attach Subnet** on a router row to connect additional private subnets.
 
-::: tip Quota Note
-Default personal quotas include **1 router** and **1 floating IP**. You can attach multiple private subnets to a single router to share outbound connectivity.
-:::
+Personal projects default to 1 router and 1 floating IP. Multiple private subnets can share a single router.
 
-## Allocating & Associating a Floating IP
+## Allocate and Associate a Floating IP
 
-Navigate to **Network → Floating IPs**:
+Open **Network → Floating IPs**:
 
 ![Floating IPs Page](../../assets/en/floating-ips.png)
 
-1. Click **+ Allocate IP** and choose the external network matching your router's gateway (typically `pku-new`).
-2. Locate the **Unassigned** floating IP and click **Associate**.
-3. Pick the target VPC instance's port (e.g., `192.168.10.x`) and confirm.
+1. Click **+ Allocate IP** and pick the same external network as your router (typically `pku-new`).
+2. Find the **Unassigned** floating IP and click **Associate**.
+3. Select the target VPC instance's port and confirm.
 
-Once associated, connect directly from the campus network using the floating IP:
+Connect directly from campus using the floating IP:
 
 ```bash
 ssh debian@<floating-ip>
 ```
 
-Click **Disassociate** at any time to move the floating IP to another instance, or delete it to return it to the pool.
+Click **Disassociate** before moving the IP to another VM, and delete unused floating IPs to free quota.
