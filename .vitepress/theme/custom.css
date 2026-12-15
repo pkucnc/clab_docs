@@ -1,8 +1,56 @@
 :root {
-  /*--vp-font-family-base:  normal text font */
-  /*--vp-font-family-mono: code font */
+  --vp-c-brand-1: #8b1d22;
+  --vp-c-brand-2: #a5242a;
+  --vp-c-brand-3: #73161b;
+  --vp-c-brand-soft: rgba(139, 29, 34, 0.1);
+}
+
+.dark {
+  --vp-c-brand-1: #e06c75;
+  --vp-c-brand-2: #ea868e;
+  --vp-c-brand-3: #c9525c;
+  --vp-c-brand-soft: rgba(224, 108, 117, 0.14);
 }
 
 .outline-link.active {
   color: var(--vp-c-brand-1) !important;
+}
+
+.vp-doc img {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  margin: 16px 0;
+}
+
+.ui-version-banner {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  border: 1px solid transparent;
+}
+
+.ui-version-banner p {
+  margin: 0;
+}
+
+.ui-version-banner a {
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ui-version-banner--info {
+  background-color: var(--vp-c-default-soft);
+  border-color: var(--vp-c-divider);
+  color: var(--vp-c-text-1);
+}
+
+.ui-version-banner--warning {
+  background-color: var(--vp-c-warning-soft);
+  border-color: var(--vp-c-warning-2);
+  color: var(--vp-c-text-1);
 }

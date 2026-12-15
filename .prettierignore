@@ -1,3 +1,4 @@
 pnpm-lock.yaml
-asserts
+docs/assets
 .vitepress/dist
+.vitepress/cache
