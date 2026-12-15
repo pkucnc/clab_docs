@@ -11,24 +11,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
+      - uses: pnpm/action-setup@v6
+
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
-
-      - name: Install Corepack
-        # See: [actions/setup-node/issues/1222](https://github.com/actions/setup-node/issues/1222)
-        run: |
-          npm i -g --force corepack
-          corepack enable
-        shell: bash
+          cache: pnpm
 
       - name: Install dependencies
-        run: pnpm i
+        run: pnpm install --frozen-lockfile
 
       - name: Lint
         run: pnpm lint

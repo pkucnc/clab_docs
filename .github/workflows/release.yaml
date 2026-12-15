@@ -10,21 +10,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: '.nvmrc'
           cache: pnpm
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
       - name: Build with VitePress
         run: pnpm docs:build
       - name: Create Tarball
-        uses: a7ul/tar-action@v1.1.0
+        uses: a7ul/tar-action@v1.2.0
         with:
           command: c
           cwd: ${{ github.workspace }}/.vitepress/
@@ -32,7 +32,7 @@ jobs:
             ./dist
           outPath: ${{ github.workspace }}/.vitepress/clab-docs-${{ github.ref_name }}.tar.gz
       - name: Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           files: ${{ github.workspace }}/.vitepress/clab-docs-${{ github.ref_name }}.tar.gz
           generate_release_notes: true
