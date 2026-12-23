@@ -26,14 +26,7 @@ For running official-image instances, open **More (`⋯`) → Reset Password** o
 
 ## Instance Shows "Archived"
 
-Idle instances may be archived automatically with volume data preserved. Click **Unshelve** and confirm to start the instance again.
-
-## Graduation Grace Period and Account Migration
-
-When your PKU IAAA status becomes inactive, your account receives a **7-day console login grace period**:
-
-- **Continuing at PKU (e.g., new student/postdoc ID)**: Start self-service migration from the console banner or `/migration` and sign in with your new active PKU ID to move your project, instances, and volumes. If the new ID already has an empty account, follow the page instructions to email `linuxclub@pku.edu.cn` first.
-- **Graduating**: Export your files via SSH or `scp` within the 7-day grace period; after expiration, follow the login page instructions to email `linuxclub@pku.edu.cn`.
+Idle instances may be archived automatically with volume data preserved; click **Unshelve** and confirm to start the instance again. Data belonging to graduated accounts may be removed after extended inactivity.
 
 ## Request Higher Quotas
 

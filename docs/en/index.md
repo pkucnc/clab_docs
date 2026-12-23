@@ -18,6 +18,6 @@ PKU CLab is a campus cloud platform maintained by the Peking University Linux Cl
 - [Security Groups](/en/networking/security-group): Ingress and egress firewall rules.
 - [Volumes and Storage Classes](/en/storage/volume-type): Creating, attaching, extending, and changing volume classes.
 - [Boot and Data Disks](/en/storage/advanced): Formatting data disks, growing filesystems, and launching from a bootable disk.
-- [FAQ](/en/faq): Login, networking, archived instances, account migration, and quotas.
+- [FAQ](/en/faq): Login, networking, archived instances, and quotas.
 
 For the legacy console, see the [Legacy Console Archive (ZH)](/legacy/).

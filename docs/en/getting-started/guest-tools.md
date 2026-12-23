@@ -4,7 +4,7 @@ title: CLab Guest Tools
 
 # CLab Guest Tools
 
-`clab-guest-tools` is preinstalled in official images for PKU gateway login, remote desktop setup, and platform notices. Source: [git.pku.edu.cn/lcpu/clab-guest-tools](https://git.pku.edu.cn/lcpu/clab-guest-tools).
+`clab-guest-tools` is preinstalled in official images for PKU gateway login, remote desktop setup, and platform notices.
 
 ## Campus Gateway (`clabcli`)
 
@@ -33,11 +33,13 @@ clab-notify --mute    # Mute login notices (or touch ~/.hushlogin)
 clab-notify --unmute  # Unmute login notices
 ```
 
-## Manual Installation
+## Install and Update
 
-For older instances or custom images without `clab-guest-tools`.
+Official images already include the package repository, so you can run the update command directly. For older instances or custom images, configure the repository first.
 
 ### Debian & Ubuntu
+
+Configure repository and install:
 
 ```bash
 sudo curl -fsSL https://git.pku.edu.cn/api/packages/lcpu/debian/repository.key \
@@ -52,7 +54,15 @@ EOF
 sudo apt-get update && sudo apt-get install -y clab-guest-tools
 ```
 
+Update:
+
+```bash
+sudo apt-get update && sudo apt-get install --only-upgrade -y clab-guest-tools
+```
+
 ### Rocky Linux & Fedora
+
+Configure repository and install:
 
 ```bash
 sudo tee /etc/yum.repos.d/clab.repo >/dev/null <<'EOF'
@@ -67,9 +77,15 @@ EOF
 sudo dnf install -y clab-guest-tools
 ```
 
+Update:
+
+```bash
+sudo dnf upgrade -y clab-guest-tools
+```
+
 ### Arch Linux
 
-Append to `/etc/pacman.conf`:
+Append the repository to `/etc/pacman.conf`:
 
 ```ini
 [clab]
@@ -77,7 +93,7 @@ SigLevel = Optional TrustAll
 Server = https://git.pku.edu.cn/api/packages/lcpu/generic/arch-repo/latest
 ```
 
-Then install:
+Install or update:
 
 ```bash
 sudo pacman -Sy clab-guest-tools

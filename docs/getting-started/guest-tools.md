@@ -4,7 +4,7 @@ title: CLab Guest Tools
 
 # CLab Guest Tools
 
-`clab-guest-tools` 已预装于官方镜像，提供校园网网关登录、远程桌面配置与平台公告功能。项目源码见 [git.pku.edu.cn/lcpu/clab-guest-tools](https://git.pku.edu.cn/lcpu/clab-guest-tools)。
+`clab-guest-tools` 已预装于官方镜像，提供校园网网关登录、远程桌面配置与平台公告功能。
 
 ## 校园网网关（`clabcli`）
 
@@ -33,11 +33,13 @@ clab-notify --mute    # 关闭登录提示（或创建 ~/.hushlogin）
 clab-notify --unmute  # 恢复登录提示
 ```
 
-## 手动安装
+## 安装与更新
 
-适用于未预装 `clab-guest-tools` 的旧实例或自定义镜像。
+官方镜像已配置对应软件源，直接执行更新命令即可升级；旧实例或自定义镜像可先配置软件源再安装。
 
 ### Debian 与 Ubuntu
+
+配置软件源并安装：
 
 ```bash
 sudo curl -fsSL https://git.pku.edu.cn/api/packages/lcpu/debian/repository.key \
@@ -52,7 +54,15 @@ EOF
 sudo apt-get update && sudo apt-get install -y clab-guest-tools
 ```
 
+更新：
+
+```bash
+sudo apt-get update && sudo apt-get install --only-upgrade -y clab-guest-tools
+```
+
 ### Rocky Linux 与 Fedora
+
+配置软件源并安装：
 
 ```bash
 sudo tee /etc/yum.repos.d/clab.repo >/dev/null <<'EOF'
@@ -67,9 +77,15 @@ EOF
 sudo dnf install -y clab-guest-tools
 ```
 
+更新：
+
+```bash
+sudo dnf upgrade -y clab-guest-tools
+```
+
 ### Arch Linux
 
-在 `/etc/pacman.conf` 末尾添加：
+在 `/etc/pacman.conf` 末尾添加软件源：
 
 ```ini
 [clab]
@@ -77,7 +93,7 @@ SigLevel = Optional TrustAll
 Server = https://git.pku.edu.cn/api/packages/lcpu/generic/arch-repo/latest
 ```
 
-执行安装：
+安装或更新：
 
 ```bash
 sudo pacman -Sy clab-guest-tools

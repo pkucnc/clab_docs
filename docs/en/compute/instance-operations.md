@@ -48,10 +48,10 @@ Click **+ Import Key** and paste a `.pub` public key (an empty name auto-fills f
 
 ## Flavors
 
-| Series   | Use Case                      | Sizes (vCPU · RAM)                                                                            |
-| -------- | ----------------------------- | --------------------------------------------------------------------------------------------- |
-| P Series | Daily study and light apps    | 1C·1G, 2C·2G, 2C·4G, 4C·4G, 4C·8G, 8C·8G, 8C·16G, 12C·24G                                     |
-| L Series | Coursework and medium tasks   | 4C·8G, 8C·16G, 12C·24G, 12C·48G, 24C·48G, 24C·96G, 48C·96G, 48C·144G, 96C·192G                |
-| E Series | High-memory and heavy compute | 8C·16G, 8C·32G, 16C·32G, 16C·64G, 32C·64G, 32C·128G, 64C·128G, 64C·256G, 128C·256G, 128C·512G |
+| Series   | Use Case                      | CPU        | RAM        |
+| -------- | ----------------------------- | ---------- | ---------- |
+| P Series | Daily study and light apps    | 1–12 vCPU  | 1–24 GiB   |
+| L Series | Coursework and medium tasks   | 4–96 vCPU  | 8–192 GiB  |
+| E Series | High-memory and heavy compute | 8–128 vCPU | 16–512 GiB |
 
 Default personal project quotas: 4 vCPUs, 4 GiB RAM, 4 instances, 100 GiB SSD, and 200 GiB HDD.
