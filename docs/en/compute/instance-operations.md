@@ -30,14 +30,14 @@ When SSH is unavailable, click **Console** from Overview, Instances, or Instance
 
 ![Floating noVNC Console Modal](../../assets/en/instance-console-modal.png)
 
-The toolbar provides **Paste Text**, **Ctrl+Alt+Del** (with confirmation), **Fit** and **1:1** scaling, **Reboot** (with confirmation), **Reconnect**, **Pop out**, and fullscreen mode. Open **More actions (`⋯`) → Console Log** in the instance header to open the live-tailing slide-over drawer (auto-scrolled to the latest lines) with the last 200 lines of serial boot logs.
+The toolbar provides **Paste Text**, **Ctrl+Alt+Del** (with confirmation), **Fit** and **1:1** scaling, **Reboot** (with confirmation), **Reconnect**, **Pop out**, and fullscreen mode. Open **More actions (`⋯`) → Console Log** in the instance header to open the console log drawer (auto-scrolled to the latest lines, with manual refresh and copy) showing the last 200 lines of serial boot logs.
 
 ## Manage Security Groups, Volumes, and Interfaces
 
-The instance page shows specifications, networking (interfaces and security groups), and storage (volumes) together on one clean view:
+The instance page shows specifications, networking (interfaces and security groups), and storage (volumes) together on one clean view. Click any network or volume name to open its dedicated detail page:
 
 - **Network & Security Groups**: In the **Network** section (or **More actions → Manage Interfaces**), click **Attach Interface** to attach a network or existing unassigned port, or detach unused interfaces. Manage security groups directly from the **Security Groups** footer bar (removal prompts for confirmation). Each instance can attach at most one campus network (`pku-new` or `pku`), and manual fixed IP selection applies only to private project networks.
-- **Storage & Volumes**: In the **Storage** section (or **More actions → Manage Disks**), attach available disks, detach non-root data disks, change volume class online, or extend attached system and data disks online. Extending an attached disk displays a copyable in-guest grow command; see [Boot and Data Disks](/en/storage/advanced#grow-partitions-after-extend).
+- **Storage & Volumes**: In the **Storage** section (or **More actions → Manage Disks**), attach an existing volume or quick-create and attach a new one, detach non-root data disks, change volume class online, back up SSD volumes, or extend attached system and data disks online. Extending an attached disk displays a copyable in-guest grow command; see [Boot and Data Disks](/en/storage/advanced#grow-partitions-after-extend).
 
 ## SSH Keys
 
