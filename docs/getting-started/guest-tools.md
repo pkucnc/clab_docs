@@ -49,6 +49,7 @@ Types: deb
 URIs: https://git.pku.edu.cn/api/packages/lcpu/debian
 Suites: clab
 Components: main
+Architectures: all
 Signed-By: /usr/share/keyrings/clab-archive-keyring.asc
 EOF
 sudo apt-get update && sudo apt-get install -y clab-guest-tools
@@ -71,7 +72,7 @@ name=PKU CLab Guest Tools (noarch)
 baseurl=https://git.pku.edu.cn/api/packages/lcpu/rpm/noarch
 enabled=1
 gpgcheck=1
-repo_gpgcheck=0
+repo_gpgcheck=1
 gpgkey=https://git.pku.edu.cn/api/packages/lcpu/rpm/repository.key
 EOF
 sudo dnf install -y clab-guest-tools
@@ -85,12 +86,21 @@ sudo dnf upgrade -y clab-guest-tools
 
 ### Arch Linux
 
+导入并信任软件源签名密钥（`2AF97ED740470EF61D2EC9C74899E4DBA8D05BC5`）：
+
+```bash
+curl -fsSL https://git.pku.edu.cn/api/packages/lcpu/arch/repository.key -o /tmp/clab-arch.key
+sudo pacman-key --add /tmp/clab-arch.key
+sudo pacman-key --lsign-key 2AF97ED740470EF61D2EC9C74899E4DBA8D05BC5
+rm -f /tmp/clab-arch.key
+```
+
 在 `/etc/pacman.conf` 末尾添加软件源：
 
 ```ini
 [clab]
-SigLevel = Optional TrustAll
-Server = https://git.pku.edu.cn/api/packages/lcpu/generic/arch-repo/latest
+SigLevel = Required
+Server = https://git.pku.edu.cn/api/packages/lcpu/arch/clab/$arch
 ```
 
 安装或更新：
