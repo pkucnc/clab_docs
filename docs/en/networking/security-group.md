@@ -33,4 +33,4 @@ Common ingress rule examples:
 | HTTPS   | Ingress   | IPv4      | TCP      | `443`–`443` | `0.0.0.0/0` |
 | Ping    | Ingress   | IPv4      | ICMP     | All         | `0.0.0.0/0` |
 
-Select one or more security groups in Step 2 (**Network**) of **Create Instance**.
+Select one or more security groups in Step 2 (**Network**) of **Create Instance**. For existing instances, add or remove security groups anytime from the **Network** card on the instance **Details** page.

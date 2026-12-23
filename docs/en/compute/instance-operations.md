@@ -32,10 +32,13 @@ When SSH is unavailable, click **Console** from Overview, Instances, or Instance
 
 The toolbar provides **Paste Text**, **Ctrl+Alt+Del** (with confirmation), **Fit** and **1:1** scaling, **Reboot** (with confirmation), **Reconnect**, **Pop out**, and fullscreen mode. Switch to **Console Log** on the instance page to view serial boot logs.
 
-## Manage Volumes and Network Interfaces
+## Manage Security Groups, Volumes, and Interfaces
 
-- **Volumes**: Open the **Volumes** tab on an instance's detail page (or **More actions → Manage Disks**) to attach available disks, detach non-root data disks, or extend attached system and data disks online. Extending an attached disk displays a copyable in-guest grow command; see [Boot and Data Disks](/en/storage/advanced#grow-partitions-after-extend).
-- **Interfaces**: Open the **Interfaces** tab (or **More actions → Manage Interfaces**) to attach a network or existing unassigned port to an existing instance, or detach unused interfaces. Each instance can attach at most one campus network (`pku-new` or `pku`), and manual fixed IP selection applies only to private project networks.
+The instance **Details** view displays security groups, volumes, and network interfaces together on one page:
+
+- **Security Groups**: In the **Network** card, add or remove security groups on any unlocked instance directly (removal prompts for confirmation).
+- **Volumes**: In the **Volumes** card (or **More actions → Manage Disks**), attach available disks, detach non-root data disks, or extend attached system and data disks online. Extending an attached disk displays a copyable in-guest grow command; see [Boot and Data Disks](/en/storage/advanced#grow-partitions-after-extend).
+- **Interfaces**: In the **Interfaces** card (or **More actions → Manage Interfaces**), attach a network or existing unassigned port to an existing instance, or detach unused interfaces. Each instance can attach at most one campus network (`pku-new` or `pku`), and manual fixed IP selection applies only to private project networks.
 
 ## SSH Keys
 

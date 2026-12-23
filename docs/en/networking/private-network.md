@@ -30,4 +30,4 @@ Fill in the form and click **Create**:
 
 Click the **+** icon on a network row to add extra IPv4 or IPv6 subnets. Deleting a subnet or network requires typing its name to confirm.
 
-In Step 2 (**Network**) of **Create Instance**, switch to **Project Networks** to select your VPC. On existing instances, open the **Interfaces** tab to attach a private network (with optional fixed IP) or bind an existing unassigned port. To reach a private VPC instance directly from campus, associate a [Floating IP](/en/networking/router-and-floating-ip).
+In Step 2 (**Network**) of **Create Instance**, switch to **Project Networks** to select your VPC. On existing instances, use the **Interfaces** card on the **Details** page to attach a private network (with optional fixed IP) or bind an existing unassigned port. To reach a private VPC instance directly from campus, associate a [Floating IP](/en/networking/router-and-floating-ip).
