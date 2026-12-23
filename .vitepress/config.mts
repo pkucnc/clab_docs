@@ -26,7 +26,6 @@ const zhSidebar = [
     text: '存储',
     items: [
       { text: '云硬盘与存储类型', link: '/storage/volume-type' },
-      { text: '备份与恢复', link: '/storage/volume-snapshots-and-backups' },
       { text: '启动盘与数据盘', link: '/storage/advanced' }
     ]
   },
@@ -89,7 +88,6 @@ const enSidebar = [
     text: 'Storage',
     items: [
       { text: 'Volumes and Storage Classes', link: '/en/storage/volume-type' },
-      { text: 'Backups and Restore', link: '/en/storage/volume-snapshots-and-backups' },
       { text: 'Boot and Data Disks', link: '/en/storage/advanced' }
     ]
   },

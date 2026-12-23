@@ -27,7 +27,7 @@ title: Contributors
 
 - [OpenStack](https://www.openstack.org/): Cloud infrastructure platform.
 - [USTC Vlab](https://vlab.ustc.edu.cn): Inspiration and reference.
-- [OpenStack Skyline](https://github.com/lcpu-club/skyline-console): API gateway and legacy console foundation.
+- [OpenStack Skyline](https://github.com/lcpu-club/skyline-console): Legacy console foundation.
 - [VitePress](https://vitepress.dev/): Documentation site generator.
 
 ## Join Us

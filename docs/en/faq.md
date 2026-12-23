@@ -4,53 +4,37 @@ title: FAQ
 
 # FAQ
 
-## Switching Between New and Legacy Console
+## Switch Console UI Version
 
-Click **Switch to Old UI** in the new console header to return to the legacy interface, or click **Switch to New UI** in the legacy header to switch back. Both interfaces share the same login session and resources, preserve supported routes when switching, and do not affect running instances or data.
+Click **Switch to Old UI** or **Switch to New UI** in the top bar to switch between interfaces.
 
-## Package Mirrors and NTP on Official Images
+## SSH Login Fails
 
-Current official images (Debian, Ubuntu, Rocky Linux, and Arch Linux) come pre-configured with `mirrors.pku.edu.cn` and campus NTP, so system packages update and install without gateway login. Fedora keeps upstream mirrors. See [Images](/en/getting-started/images).
+If you see `Permission denied (publickey)`, check:
 
-## SSH Authentication Failure
+1. **Username**: `debian` for Debian, `ubuntu` for Ubuntu, `rocky` for Rocky Linux, `arch` for Arch Linux, `fedora` for Fedora.
+2. **Private key**: Ensure your local private key matches the public key imported during creation.
+3. **Web console**: Open **Console** on the instance page to troubleshoot via VNC.
 
-If SSH returns `Permission denied (publickey)`, check the following:
+## Off-Campus Internet Access
 
-1. **Username**: Use `debian`, `ubuntu`, `rocky`, `arch`, or `fedora` rather than `root`.
-2. **Matching key**: Verify that your local private key matches the public key selected when launching the VM.
-3. **Fallback access**: Click **Console** on the instance page to open the web VNC console and inspect SSH settings.
+Run `clabcli connect` inside the instance; see [Campus Network Gateway Login](/en/getting-started/introduction#campus-network-gateway-login).
 
-## External Internet Access
+## Reset Instance Password
 
-Instances connected to the campus network or an external router can reach campus services (`mirrors.pku.edu.cn` and campus NTP) immediately. To access external sites such as GitHub, PyPI, or Docker Hub, [authenticate with the PKU gateway](/en/getting-started/introduction#pku-gateway-authentication) inside the VM.
+For running official-image instances, open **More (`⋯`) → Reset Password** on the instance detail page or list to update the default account password online.
 
-## Resetting Instance Password
+## Instance Shows "Archived"
 
-On `ACTIVE` instances with `qemu-guest-agent` running (enabled by default on official CLab images), open **More actions → Reset Password** from the instance list or detail page to reset the image default admin user password online without rebooting.
+Idle instances may be archived automatically with volume data preserved. Click **Unshelve** and confirm to start the instance again.
 
-## Archived Instances
+## Graduation Grace Period and Account Migration
 
-Idle instances may be automatically archived (`Archived`) to release unused compute capacity while keeping all disk data intact. Open **Compute → Instances** or the instance detail page, click **Unarchive**, and confirm to start the instance again.
+When your PKU IAAA status becomes inactive, your account receives a **7-day console login grace period**:
 
-## Post-Graduation Grace Period and Self-Service Account Migration
+- **Continuing at PKU (e.g., new student/postdoc ID)**: Start self-service migration from the console banner or `/migration` and sign in with your new active PKU ID to move your project, instances, and volumes. If the new ID already has an empty account, follow the page instructions to email `linuxclub@pku.edu.cn` first.
+- **Graduating**: Export your files via SSH or `scp` within the 7-day grace period; after expiration, follow the login page instructions to email `linuxclub@pku.edu.cn`.
 
-When your PKU IAAA status changes from enrolled to non-enrolled, CLab provides a **7-day temporary console login window** (displayed as a countdown banner in the console).
+## Request Higher Quotas
 
-- **Continuing at PKU (for example, undergraduate to graduate or postdoc)**: Open `/migration` (or follow the console banner) to migrate your existing project, instances, and volumes in place to your new active PKU IAAA ID (matching name required). If the new ID already has an empty CLab account, follow the prompt to email `linuxclub@pku.edu.cn` from your new PKU email to clear the conflict first.
-- **Graduating and exporting data**: Export your files via SSH or `scp` within the 7-day grace window. After the grace window expires, follow the instructions on the sign-in error page to email `linuxclub@pku.edu.cn` for file retrieval.
-
-## Terms of Use Updates
-
-When the CLab Terms of Use are updated, signing in redirects to `/eula`, where you can switch between **Full Text** and **Diff** views before clicking **Accept and Continue**.
-
-## Volume Snapshots and Backups
-
-Volume snapshots are disabled platform-wide (quota 0). Use SSD volume backups instead; see [Backups and Restore](/en/storage/volume-snapshots-and-backups).
-
-## Import-Only SSH Keys
-
-To keep private keys off the server, the new console only imports public keys. Generate a keypair locally with `ssh-keygen -t ecdsa -b 521` and upload the `.pub` public key.
-
-## Quota Limits
-
-Personal projects default to 4 vCPU, 4 GiB RAM, 100 GiB SSD, 200 GiB HDD, 1 router, and 1 floating IP. Contact the LCPU operations team if your course or research project requires higher quotas.
+Default personal project quotas are 4 vCPUs, 4 GiB RAM, 100 GiB SSD, 200 GiB HDD, 1 router, and 1 floating IP. Email `linuxclub@pku.edu.cn` for teaching or research quota adjustments.

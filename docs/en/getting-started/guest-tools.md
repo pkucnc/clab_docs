@@ -4,50 +4,40 @@ title: CLab Guest Tools
 
 # CLab Guest Tools
 
-`clab-guest-tools` is the utility package for PKU CLab instances, providing PKU gateway authentication, remote desktop setup, and cluster login notices. Current official CLab images ship with this package preinstalled.
+`clab-guest-tools` is preinstalled in official images for PKU gateway login, remote desktop setup, and platform notices. Source: [git.pku.edu.cn/lcpu/clab-guest-tools](https://git.pku.edu.cn/lcpu/clab-guest-tools).
 
-Source repository: [git.pku.edu.cn/lcpu/clab-guest-tools](https://git.pku.edu.cn/lcpu/clab-guest-tools).
-
-## Commands
-
-### Campus Gateway (`clabcli`)
-
-Password input is hidden when connecting:
+## Campus Gateway (`clabcli`)
 
 ```bash
-clabcli connect                # Connect to PKU gateway (free range by default)
-clabcli connect --iprange fee  # Connect with paid range
-clabcli status                 # Check campus and internet connectivity
-clabcli disconnect             # Disconnect current gateway session
-clabcli disconnect --all       # Disconnect all active sessions for your account
+clabcli connect                # Connect (free IP range)
+clabcli connect --iprange fee  # Connect (paid IP range)
+clabcli status                 # Check connectivity
+clabcli disconnect             # Disconnect current session
+clabcli disconnect --all       # Disconnect all sessions
 ```
 
-### Remote Desktop (`clabcli desktop`)
-
-Configure and control a ShadowDesk remote desktop session:
+## Remote Desktop (`clabcli desktop`)
 
 ```bash
-clabcli desktop                  # Set up and start remote desktop
-clabcli desktop --status         # Check service status
+clabcli desktop                  # Initialize or start remote desktop
+clabcli desktop --status         # Show status
 clabcli desktop --reset-password # Reset access password
-clabcli desktop --stop           # Stop remote desktop services
+clabcli desktop --stop           # Stop remote desktop
 ```
 
-### Cluster Notices (`clab-notify`)
-
-SSH logins display active maintenance and platform announcements:
+## Platform Notices (`clab-notify`)
 
 ```bash
-clab-notify --force   # Fetch and display current notices immediately
-clab-notify --mute    # Mute login notices (or create ~/.hushlogin)
-clab-notify --unmute  # Re-enable login notices
+clab-notify --force   # Refresh and show latest notices
+clab-notify --mute    # Mute login notices (or touch ~/.hushlogin)
+clab-notify --unmute  # Unmute login notices
 ```
 
-## Installing on Legacy or Custom Images
+## Manual Installation
 
-Install `clab-guest-tools` from the LCPU package repository so it stays updated with your system package manager.
+For older instances or custom images without `clab-guest-tools`.
 
-### Debian and Ubuntu
+### Debian & Ubuntu
 
 ```bash
 sudo curl -fsSL https://git.pku.edu.cn/api/packages/lcpu/debian/repository.key \
@@ -62,7 +52,7 @@ EOF
 sudo apt-get update && sudo apt-get install -y clab-guest-tools
 ```
 
-### Rocky Linux and Fedora
+### Rocky Linux & Fedora
 
 ```bash
 sudo tee /etc/yum.repos.d/clab.repo >/dev/null <<'EOF'
@@ -79,7 +69,7 @@ sudo dnf install -y clab-guest-tools
 
 ### Arch Linux
 
-Append the following repository to `/etc/pacman.conf`:
+Append to `/etc/pacman.conf`:
 
 ```ini
 [clab]
@@ -87,7 +77,7 @@ SigLevel = Optional TrustAll
 Server = https://git.pku.edu.cn/api/packages/lcpu/generic/arch-repo/latest
 ```
 
-Then install the package:
+Then install:
 
 ```bash
 sudo pacman -Sy clab-guest-tools

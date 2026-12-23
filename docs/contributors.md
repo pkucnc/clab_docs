@@ -27,7 +27,7 @@ title: 贡献者与致谢
 
 - [OpenStack](https://www.openstack.org/)：云计算基础架构
 - [中国科学技术大学 Vlab 实验中心](https://vlab.ustc.edu.cn)：项目建设参考与启发
-- [OpenStack Skyline](https://github.com/lcpu-club/skyline-console)：平台 API 网关与旧版控制台基础
+- [OpenStack Skyline](https://github.com/lcpu-club/skyline-console)：旧版控制台界面基础
 - [VitePress](https://vitepress.dev/)：文档站点构建工具
 
 ## 加入我们
