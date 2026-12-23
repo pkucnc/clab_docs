@@ -46,7 +46,15 @@ sudo mount -a
 
 After extending a volume in the console, expand the partition and filesystem inside Linux.
 
-### Partitioned System Disk
+### Official Images Online Root Resize (No Reboot)
+
+On official CLab images with `Cloud-Init` preinstalled, run the command below to grow the root partition and filesystem (`ext4`, `XFS`, or `Btrfs`) online without rebooting:
+
+```bash
+sudo cloud-init single --name growpart --frequency always && sudo cloud-init single --name resizefs --frequency always && df -h /
+```
+
+### Manual Partition and Filesystem Grow
 
 Check the root partition number and filesystem type with `lsblk` and `df -hT`, then run:
 

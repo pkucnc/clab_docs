@@ -28,5 +28,5 @@ Open **Storage → Backups** to view existing backups:
 
 ![Backups Page](../../assets/en/backups.png)
 
-- **Restore**: Click **Restore** and choose a target volume. Restoring overwrites existing data on the target volume.
-- **Delete**: Remove old backups when no longer needed to free backup quota.
+- **Restore**: Click **Restore**, enter an optional name for the new volume (auto-generated if left blank), and confirm. Restoring creates a new volume from the backup and does not overwrite existing disks.
+- **Delete**: Remove old backups when no longer needed (requires typing the backup name to confirm) to free backup quota.

@@ -46,7 +46,15 @@ sudo mount -a
 
 在控制台对云硬盘执行扩容后，需要在系统内同步扩展分区与文件系统。
 
-### 带分区的系统盘
+### 官方镜像在线扩展系统盘（无需重启）
+
+使用预装 `Cloud-Init` 的 CLab 官方镜像时，可以直接运行以下命令在线扩展根分区与文件系统（自动适配 `ext4`、`XFS` 与 `Btrfs`），无需重启实例：
+
+```bash
+sudo cloud-init single --name growpart --frequency always && sudo cloud-init single --name resizefs --frequency always && df -h /
+```
+
+### 手动扩展带分区的系统盘或数据盘
 
 使用 `lsblk` 与 `df -hT` 确认根分区号及文件系统类型，然后执行对应命令：
 

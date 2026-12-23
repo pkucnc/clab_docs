@@ -4,7 +4,7 @@ title: Images
 
 # Images
 
-CLab rebuilds official cloud images weekly so new instances launch with current updates and campus defaults already configured.
+CLab rebuilds official cloud images weekly so new instances launch with current updates and campus defaults already configured. In **Create Instance**, official images are ordered by recommended track and labeled with channel badges such as `LTS`, `Stable`, or `Rolling`.
 
 ## Official Images
 
@@ -32,7 +32,7 @@ Open **Compute → Images** in the sidebar to manage your project's private imag
 
 ![Custom Images Page](../../assets/en/images.png)
 
-Click **+ Upload Image**, enter a name, pick the disk format (`qcow2`, `raw`, `iso`, `vmdk`, `vdi`, etc.) and minimum disk size, and select your image file:
+Click **+ Upload Image**, enter a name, pick the disk format (defaults to `raw`; supports `raw`, `qcow2`, `iso`, `vmdk`, and `vhd`), and select your image file:
 
 ![Upload Image Modal](../../assets/en/images-upload-modal.png)
 

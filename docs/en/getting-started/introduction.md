@@ -28,7 +28,7 @@ cat ~/.ssh/id_ecdsa.pub
 
 ## Sign In
 
-Open [https://clab.pku.edu.cn](https://clab.pku.edu.cn) and sign in with PKU unified authentication. First-time users must accept the user agreement and wait about 10 seconds for initial setup.
+Open [https://clab.pku.edu.cn](https://clab.pku.edu.cn) and sign in with PKU unified authentication. First-time users must accept the Terms of Use and wait about 10 seconds for initial setup; whenever the Terms of Use are updated, the console prompts you to review the full text or diff and accept again.
 
 On **Overview**, check your quota and click **+ Create Instance**.
 
@@ -48,7 +48,7 @@ Click **Next**.
 
 ### Step 2: Network
 
-- **Campus Network**: Select `pku-new` or `pku`. The VM receives a campus IPv4 and IPv6 address reachable directly via SSH from campus. Most single-VM setups only need Campus Network.
+- **Campus Network**: Select at most one of `pku-new` or `pku`. The VM receives a campus IPv4 and IPv6 address reachable directly via SSH from campus. Most single-VM setups only need Campus Network.
 - **Project Networks**: Switch here to attach the VM to a private VPC. See [Campus Network and VPC](/en/networking/private-network).
 - **Security Groups**: `default` is selected automatically. See [Security Groups](/en/networking/security-group) for custom rules.
 

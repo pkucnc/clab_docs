@@ -6,7 +6,7 @@ title: FAQ
 
 ## Switching Between New and Legacy Console
 
-Click **Switch to Old UI** in the new console header to return to the legacy interface, or click **Switch to New UI** in the legacy header to switch back. Both interfaces share the same login session and resources; switching does not affect running instances or data.
+Click **Switch to Old UI** in the new console header to return to the legacy interface, or click **Switch to New UI** in the legacy header to switch back. Both interfaces share the same login session and resources, preserve supported routes when switching, and do not affect running instances or data.
 
 ## Package Mirrors and NTP on Official Images
 
@@ -24,9 +24,24 @@ If SSH returns `Permission denied (publickey)`, check the following:
 
 Instances connected to the campus network or an external router can reach campus services (`mirrors.pku.edu.cn` and campus NTP) immediately. To access external sites such as GitHub, PyPI, or Docker Hub, [authenticate with the PKU gateway](/en/getting-started/introduction#pku-gateway-authentication) inside the VM.
 
-## Shelved Instances (`SHELVED_OFFLOADED`)
+## Resetting Instance Password
 
-Idle instances may be automatically shelved to release unused compute capacity while keeping all disk data intact. Open **Compute → Instances** and click **Unshelve** to start the instance again.
+On `ACTIVE` instances with `qemu-guest-agent` running (enabled by default on official CLab images), open **More actions → Reset Password** from the instance list or detail page to reset the image default admin user password online without rebooting.
+
+## Archived Instances
+
+Idle instances may be automatically archived (`Archived`) to release unused compute capacity while keeping all disk data intact. Open **Compute → Instances** or the instance detail page, click **Unarchive**, and confirm to start the instance again.
+
+## Post-Graduation Grace Period and Self-Service Account Migration
+
+When your PKU IAAA status changes from enrolled to non-enrolled, CLab provides a **7-day temporary console login window** (displayed as a countdown banner in the console).
+
+- **Continuing at PKU (for example, undergraduate to graduate or postdoc)**: Open `/migration` (or follow the console banner) to migrate your existing project, instances, and volumes in place to your new active PKU IAAA ID (matching name required). If the new ID already has an empty CLab account, follow the prompt to email `linuxclub@pku.edu.cn` from your new PKU email to clear the conflict first.
+- **Graduating and exporting data**: Export your files via SSH or `scp` within the 7-day grace window. After the grace window expires, follow the instructions on the sign-in error page to email `linuxclub@pku.edu.cn` for file retrieval.
+
+## Terms of Use Updates
+
+When the CLab Terms of Use are updated, signing in redirects to `/eula`, where you can switch between **Full Text** and **Diff** views before clicking **Accept and Continue**.
 
 ## Volume Snapshots and Backups
 

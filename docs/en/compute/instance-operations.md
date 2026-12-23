@@ -4,7 +4,7 @@ title: Instances and Flavors
 
 # Instances and Flavors
 
-Open **Compute → Instances** to inspect and manage all virtual machines in your project.
+Open **Compute → Instances** to inspect and manage all virtual machines in your project. Both **Overview** and **Instances** support sorting by name, status, or creation time, pagination, and a consolidated action menu.
 
 ![Instances List Page](../../assets/en/instances-list.png)
 
@@ -15,14 +15,14 @@ The instances list and **Details** page provide the following controls:
 ![Instance Details Page](../../assets/en/instance-detail.png)
 
 - **Start and Stop**: Power instances on or off. Stopping prompts for confirmation.
-- **Reboot**: Choose **Soft Reboot** for a graceful OS reboot or **Hard Reboot** when the guest is unresponsive.
-- **Unshelve**: Idle instances may be automatically shelved (`SHELVED` or `SHELVED_OFFLOADED`) while keeping all disks intact. Click **Unshelve** to start the instance again.
+- **Reboot**: Choose **Soft Reboot** for a graceful OS reboot or **Hard Reboot** when the guest is unresponsive; both require confirmation.
+- **Unarchive**: Idle instances may be automatically archived (`Archived`) while keeping all disks intact. Click **Unarchive** and confirm to start the instance again.
 - **Resume**: Restores instances in `PAUSED` or `SUSPENDED` state.
+- **Change Flavor (Resize)**: On `ACTIVE` or `SHUTOFF` instances, open **More actions → Resize** to change flavors across P, L, and E series within remaining quota. Once ready (`VERIFY_RESIZE`), click **Confirm Resize** to keep the new flavor or **Revert Resize** to roll back.
+- **Online Password Reset**: On `ACTIVE` instances running `qemu-guest-agent` (preinstalled on all official images), open **More actions → Reset Password** to reset the image default admin password online without rebooting.
+- **Lock and Unlock**: Open **More actions → Lock** (with an optional reason) to guard against accidental power, resize, rename, disk, interface, or delete actions. Locked instances show a lock icon next to their name (hover to view the reason); unlock to restore actions.
+- **Rename**: Double-click an unlocked instance's name in the **Details** page header, type the new name, and click the checkmark (or press `Enter`).
 - **Delete**: Requires typing the instance name to confirm. The root volume is deleted only if **Delete with instance** was enabled at creation; standalone data volumes remain intact.
-
-::: tip Changing Flavor
-In-place resize is not available in the new console. To change a VM's flavor while keeping its root disk, [launch a new instance from its bootable disk](/en/storage/advanced#launch-from-an-existing-bootable-disk).
-:::
 
 ## Web Console and Boot Log
 
@@ -30,11 +30,12 @@ When SSH is unavailable, click **Console** from Overview, Instances, or Instance
 
 ![Floating noVNC Console Modal](../../assets/en/instance-console-modal.png)
 
-The toolbar provides **Paste Text**, **Ctrl+Alt+Del**, **Fit** and **1:1** scaling, **Reboot**, **Reconnect**, **Pop out**, and fullscreen mode. Switch to **Console Log** on the instance page to view serial boot logs.
+The toolbar provides **Paste Text**, **Ctrl+Alt+Del** (with confirmation), **Fit** and **1:1** scaling, **Reboot** (with confirmation), **Reconnect**, **Pop out**, and fullscreen mode. Switch to **Console Log** on the instance page to view serial boot logs.
 
-## Attach and Detach Volumes
+## Manage Volumes and Network Interfaces
 
-Open the **Volumes** tab on an instance's detail page to attach available disks or detach non-root data disks. See [Boot and Data Disks](/en/storage/advanced) for formatting and mounting inside Linux.
+- **Volumes**: Open the **Volumes** tab on an instance's detail page (or **More actions → Manage Disks**) to attach available disks, detach non-root data disks, or extend attached system and data disks online. Extending an attached disk displays a copyable in-guest grow command; see [Boot and Data Disks](/en/storage/advanced#grow-partitions-after-extend).
+- **Interfaces**: Open the **Interfaces** tab (or **More actions → Manage Interfaces**) to attach a network or existing unassigned port to an existing instance, or detach unused interfaces. Each instance can attach at most one campus network (`pku-new` or `pku`), and manual fixed IP selection applies only to private project networks.
 
 ## SSH Keys
 

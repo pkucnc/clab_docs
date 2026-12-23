@@ -6,7 +6,7 @@ title: Campus Network and VPC
 
 CLab offers two networking options for instances:
 
-- **Campus Network**: Shared campus networks (`pku-new` and `pku`). Instances receive campus IPv4 and IPv6 addresses reachable directly via SSH from campus. Recommended for most single-VM setups.
+- **Campus Network**: Shared campus networks (`pku-new` and `pku`). Each instance can attach at most one campus network, receiving campus IPv4 and IPv6 addresses reachable directly via SSH from campus. Recommended for most single-VM setups.
 - **Project Networks (VPC)**: Private networks isolated to your project, suitable for multi-VM clusters or routing private instances behind a single router.
 
 ## Create a VPC
@@ -28,6 +28,6 @@ Fill in the form and click **Create**:
 
 ## Add Subnets and Attach Instances
 
-Click the **+** icon on a network row to add extra IPv4 or IPv6 subnets.
+Click the **+** icon on a network row to add extra IPv4 or IPv6 subnets. Deleting a subnet or network requires typing its name to confirm.
 
-In Step 2 (**Network**) of **Create Instance**, switch to **Project Networks** to select your VPC. To reach a private VPC instance directly from campus, associate a [Floating IP](/en/networking/router-and-floating-ip).
+In Step 2 (**Network**) of **Create Instance**, switch to **Project Networks** to select your VPC. On existing instances, open the **Interfaces** tab to attach a private network (with optional fixed IP) or bind an existing unassigned port. To reach a private VPC instance directly from campus, associate a [Floating IP](/en/networking/router-and-floating-ip).
